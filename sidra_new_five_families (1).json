@@ -1,0 +1,1071 @@
+[
+  {
+    "family_id": "train_1204",
+    "source": {
+      "file": "helmsman12/LLM_reasoning_diversity/data/train.jsonl",
+      "problem_id": 1204
+    },
+    "collected_by": "Sidra",
+    "domain": "algebra",
+    "analysis_by": "Sidra; Claude-assisted",
+    "problem": {
+      "statement": "Solve the inequality\n\\[\\frac{x^2 - 25}{x + 5} < 0.\\]",
+      "reference_answer": "(-\\infty,-5) \\cup (-5,5)",
+      "interpretation_notes": [
+        "Interval notation; x = -5 is excluded because the expression is undefined there, and x = 5 is excluded because the inequality is strict."
+      ]
+    },
+    "approaches": [
+      {
+        "approach_id": "A1",
+        "name": "Algebraic Simplification to Linear Inequality",
+        "core_idea": "Use algebraic simplification to reduce the rational expression to a simpler form, then solve the resulting linear inequality while respecting domain restrictions. This treats the inequality nearly as a linear problem once the factor cancellation is justified.",
+        "plan": [
+          "Factor the numerator: x^2 - 25 = (x - 5)(x + 5).",
+          "Write the expression as ((x - 5)(x + 5))/(x + 5).",
+          "Note that for x ≠ -5, (x + 5) cancels, giving x - 5, but the original expression is undefined at x = -5.",
+          "Solve the simpler inequality x - 5 < 0 to get x < 5.",
+          "Combine this with the domain restriction x ≠ -5 and verify whether any extra exclusion or inclusion is needed around x = -5.",
+          "State the final solution set using interval notation."
+        ],
+        "solution_check": "(x^2 - 25)/(x + 5) = (x - 5)(x + 5)/(x + 5) = x - 5 for x ≠ -5. x - 5 < 0 gives x < 5; removing x = -5 gives (-∞, -5) ∪ (-5, 5).",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Cancel the common factor and solve the linear inequality, keeping x ≠ -5."
+        }
+      },
+      {
+        "approach_id": "A2",
+        "name": "Sign Chart on Fully Factored Form",
+        "core_idea": "Treat the inequality as a rational function and analyze the sign of numerator and denominator across critical points. This classic sign-chart approach never cancels factors; it directly tracks where the expression is positive or negative.",
+        "plan": [
+          "Factor the numerator: x^2 - 25 = (x - 5)(x + 5).",
+          "Rewrite the inequality as ((x - 5)(x + 5))/(x + 5) < 0.",
+          "Identify critical points where the expression is zero or undefined: solve x - 5 = 0 and x + 5 = 0 to get x = 5 and x = -5.",
+          "Draw a number line and mark x = -5 and x = 5, splitting ℝ into three intervals: (-∞, -5), (-5, 5), (5, ∞).",
+          "For each interval, pick a test point and evaluate the sign of each factor (x - 5) and (x + 5), and thus the overall sign of the fraction.",
+          "Select the intervals where the overall sign is negative, remembering that x = -5 is excluded (denominator zero) and deciding whether x = 5 is included (numerator zero allowed).",
+          "Write the union of these intervals as the solution."
+        ],
+        "solution_check": "Critical points -5 and 5. On (-∞, -5) the fraction is (-)(-)/(-) < 0: yes. On (-5, 5) it is (-)(+)/(+) < 0: yes. On (5, ∞) it is positive: no. x = -5 is undefined and x = 5 gives 0. Solution (-∞, -5) ∪ (-5, 5).",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Sign chart over the intervals cut by -5 and 5.\n\nReview additions or clarifications:\n- Tested the sign on all three intervals."
+        }
+      },
+      {
+        "approach_id": "A3",
+        "name": "Case Analysis from Factor Sign Conditions",
+        "core_idea": "Translate the inequality into explicit logical conditions on the signs of numerator and denominator. Solve each sign case as a simple linear inequality, then combine the resulting intervals logically.",
+        "plan": [
+          "Note the inequality (x^2 - 25)/(x + 5) < 0 means numerator and denominator have opposite signs.",
+          "Factor numerator as (x - 5)(x + 5).",
+          "Set up two cases: (1) x^2 - 25 > 0 and x + 5 < 0; (2) x^2 - 25 < 0 and x + 5 > 0.",
+          "Solve x^2 - 25 > 0 by factoring into (x - 5)(x + 5) > 0 and determining where this holds; solve x^2 - 25 < 0 similarly.",
+          "Solve x + 5 < 0 and x + 5 > 0 as linear inequalities.",
+          "Intersect the solution sets within each case (numerator sign condition with denominator sign condition).",
+          "Take the union of the case results and exclude x = -5 where the expression is undefined, then express the final interval solution."
+        ],
+        "solution_check": "Case 1: x^2 - 25 > 0 and x + 5 < 0 gives x < -5. Case 2: x^2 - 25 < 0 and x + 5 > 0 gives -5 < x < 5. Union (-∞, -5) ∪ (-5, 5).",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Split into the two opposite-sign cases and combine them.\n\nReview additions or clarifications:\n- Solved both cases."
+        }
+      },
+      {
+        "approach_id": "A4",
+        "name": "Graphical Reasoning via Quadratic and Reciprocal Behavior",
+        "core_idea": "Rewrite the inequality to relate x^2 - 25 and x + 5, then analyze via sketches of basic functions. Use the relative positions of a quadratic and a line or the behavior of the rational graph to determine where the function lies below the x-axis.",
+        "plan": [
+          "Recognize that solving (x^2 - 25)/(x + 5) < 0 is equivalent to finding where the graph of y = (x^2 - 25)/(x + 5) lies below the x-axis.",
+          "Simplify analytically to y = x - 5 for x ≠ -5, noting that y = x - 5 is a straight line with slope 1 and x-intercept at x = 5, but the original function has a hole at x = -5.",
+          "Sketch the line y = x - 5 and mark a removable discontinuity (hole) at x = -5.",
+          "Identify on the sketch the x-values where the line is below the x-axis (i.e., where x - 5 < 0), taking into account the hole at x = -5.",
+          "Translate this visual/graphical information into an interval description for x where the graph lies below the x-axis.",
+          "Ensure that the point where the function is undefined (x = -5) is excluded from the final answer, while the zero (x = 5) is treated appropriately."
+        ],
+        "solution_check": "The graph is the line y = x - 5 with a hole at x = -5. It lies below the x-axis for x < 5, so the solution is (-∞, -5) ∪ (-5, 5).",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Read the solution from the graph of the simplified function.\n\nIssues noted in the review:\n- The picture comes after the same cancellation as A1; reading where the line is below the axis is solving x - 5 < 0."
+        }
+      }
+    ],
+    "clustering": {
+      "groups": [
+        {
+          "cluster_id": "C1",
+          "approach_ids": [
+            "A1",
+            "A4"
+          ],
+          "mechanism": "Cancel the common factor: factor the numerator, cancel x + 5 (keeping x ≠ -5) and solve the resulting linear inequality x - 5 < 0. Relies on the denominator being a factor of the numerator.",
+          "reason": "A4 draws the simplified line y = x - 5 and reads where it is below the axis: the same cancellation and the same linear inequality."
+        },
+        {
+          "cluster_id": "C2",
+          "approach_ids": [
+            "A2"
+          ],
+          "mechanism": "Sign chart: never cancel; mark where each factor is zero (-5 and 5), test one point in each interval and keep the intervals where the whole fraction is negative. Works for any rational inequality.",
+          "reason": "Tracks the sign of every factor across the number line instead of simplifying."
+        },
+        {
+          "cluster_id": "C3",
+          "approach_ids": [
+            "A3"
+          ],
+          "mechanism": "Opposite-sign cases: a fraction is negative exactly when the numerator and the denominator have opposite signs, so solve the two systems (top > 0, bottom < 0) and (top < 0, bottom > 0) and combine them. Works for any rational inequality.",
+          "reason": "Turns the inequality into two logical cases instead of testing intervals."
+        }
+      ],
+      "unassigned": [],
+      "comparisons": [
+        {
+          "approach_ids": [
+            "A1",
+            "A2"
+          ],
+          "verdict": "different",
+          "reason": "Simplifying to a linear inequality versus tracking signs without simplifying."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A3"
+          ],
+          "verdict": "different",
+          "reason": "Cancellation versus two opposite-sign cases."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A4"
+          ],
+          "verdict": "same",
+          "reason": "The graph shows the line obtained by the same cancellation."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A3"
+          ],
+          "verdict": "different",
+          "reason": "Testing signs interval by interval versus splitting into two logical cases. Both study signs, so a reviewer may merge them."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "Sign chart without cancelling versus the graph of the cancelled line."
+        },
+        {
+          "approach_ids": [
+            "A3",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "Opposite-sign cases versus the graph of the cancelled line."
+        }
+      ]
+    },
+    "selection": {
+      "recommendation": "shortlist",
+      "distinct_approach_pair": [
+        "A1",
+        "A2"
+      ],
+      "reason": "A1 (cancel the common factor) and A2 (sign chart) are valid and genuinely different: one simplifies the problem, the other never simplifies. A3 (opposite-sign cases) is a third route that could be merged with A2. The dataset counts four unique approaches; this draft counts three."
+    },
+    "transformations": {
+      "Tp": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C1"
+          ],
+          "idea": "Reword with new numbers: \"For which real numbers x is (x^2 - 49)/(x - 7) greater than 0?\"\n\nProposed edits: New numbers (49 and 7), the denominator becomes x - 7 and the inequality becomes > 0. Expected answer (-7, 7) ∪ (7, ∞).",
+          "reason": "x - 7 still divides x^2 - 49, so the fraction cancels to x + 7 (with x ≠ 7), and x + 7 > 0 gives x > -7, minus the excluded point 7.",
+          "expected_cluster_id": "C1",
+          "open_questions": [
+            "Check that the excluded point x = 7 is clear in the expected answer."
+          ],
+          "variant": null
+        }
+      ],
+      "Tc": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C1"
+          ],
+          "idea": "Change 25 to 16: (x^2 - 16)/(x + 5) < 0.\n\nProposed edits: The numerator x^2 - 25 becomes x^2 - 16; everything else is unchanged. Expected answer (-∞, -5) ∪ (-4, 4).",
+          "reason": "x + 5 is no longer a factor of x^2 - 16 = (x - 4)(x + 4) (its value at x = -5 is 9, not 0), so nothing cancels and there is no linear inequality to solve; dividing only gives x - 5 + 9/(x + 5), which still needs a sign analysis. The sign chart (C2) solves it with critical points -5, -4 and 4: the fraction is negative on (-∞, -5) and (-4, 4). The opposite-sign cases (C3) also work.",
+          "expected_cluster_id": "C2",
+          "open_questions": [
+            "Confirm that writing x - 5 + 9/(x + 5) and then analysing signs counts as switching strategy, not as a routine adjustment of cancellation."
+          ],
+          "variant": null
+        }
+      ]
+    },
+    "expert_review": {
+      "reviewer": null,
+      "decision": "pending",
+      "comments": null
+    }
+  },
+  {
+    "family_id": "train_1211",
+    "source": {
+      "file": "helmsman12/LLM_reasoning_diversity/data/train.jsonl",
+      "problem_id": 1211
+    },
+    "collected_by": "Sidra",
+    "domain": "algebra",
+    "analysis_by": "Sidra; Claude-assisted",
+    "problem": {
+      "statement": "If $x$ is real, compute the maximum integer value of\n\\[\\frac{3x^2 + 9x + 17}{3x^2 + 9x + 7}.\\]",
+      "reference_answer": "41",
+      "interpretation_notes": [
+        "'Maximum integer value' is read as the largest integer the expression takes; the expression's maximum is exactly 41, reached at x = -3/2."
+      ]
+    },
+    "approaches": [
+      {
+        "approach_id": "A1",
+        "name": "Rational function as 1 plus a simpler fraction",
+        "core_idea": "Rewrite the expression as 1 plus a constant over a quadratic, then analyze the range of this simpler fraction. This isolates the varying part and turns the problem into bounding a reciprocal of a quadratic, which is manageable by locating its minimum/maximum and sign behavior.",
+        "plan": [
+          "Rewrite the expression as 1 + (10)/(3x^2 + 9x + 7) by subtracting and adding appropriately in the numerator.",
+          "Complete the square in the denominator quadratic 3x^2 + 9x + 7 to understand its minimum value and sign.",
+          "Determine the range of the denominator (in particular, its minimum value and whether it can be zero or negative).",
+          "Use that range to find the possible range of 10/(3x^2 + 9x + 7), keeping track of inequality directions when the denominator is positive or negative.",
+          "Translate the resulting bounds back to the original expression 1 + 10/(...) to find its full range on the reals.",
+          "From this continuous range, determine the largest integer contained in it."
+        ],
+        "solution_check": "The numerator is the denominator plus 10, so the expression is 1 + 10/(3x^2 + 9x + 7). The denominator 3(x + 3/2)^2 + 1/4 is at least 1/4 and always positive, so the expression is at most 1 + 10/(1/4) = 41, reached at x = -3/2. Its range is (1, 41], so the largest integer value is 41.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Split off the constant 1 and make the denominator as small as possible.\n\nReview additions or clarifications:\n- Completed the square to get the minimum 1/4 of the denominator."
+        }
+      },
+      {
+        "approach_id": "A2",
+        "name": "Set value equal to k and analyze quadratic inequality",
+        "core_idea": "Let the expression be equal to a real parameter k, clear denominators to get a quadratic inequality in x, and impose the condition that this quadratic has real solutions. This converts the range problem into a discriminant condition on k, which yields the allowable k values directly.",
+        "plan": [
+          "Set (3x^2 + 9x + 17)/(3x^2 + 9x + 7) = k for a real parameter k.",
+          "Clear denominators to obtain (3x^2 + 9x + 17) = k(3x^2 + 9x + 7) and rearrange to a standard quadratic in x with coefficients depending on k.",
+          "For the equation in x to have real solutions, require that its discriminant Δ(k) ≥ 0.",
+          "Compute Δ(k) as an explicit quadratic (or similar) expression in k.",
+          "Solve the inequality Δ(k) ≥ 0 to obtain the interval (or union of intervals) of possible k values.",
+          "From this set of k, extract the largest integer that lies in it."
+        ],
+        "solution_check": "k(3x^2 + 9x + 7) = 3x^2 + 9x + 17 gives (3k - 3)x^2 + (9k - 9)x + (7k - 17) = 0. The discriminant is -3(k - 1)(k - 41) ≥ 0, so 1 ≤ k ≤ 41; k = 1 gives -10 = 0, impossible. The range is (1, 41], so the answer is 41.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Find the range from the condition that the quadratic in x has a real root.\n\nReview additions or clarifications:\n- Checked the degenerate case k = 1 separately."
+        }
+      },
+      {
+        "approach_id": "A3",
+        "name": "Derivative-based extremum of the rational function",
+        "core_idea": "Treat the expression as a real function f(x), differentiate using the quotient rule, and find its critical points. Evaluate f at these and consider behavior at points where the function is undefined or at infinity to obtain the global extrema and thus the integer ceiling.",
+        "plan": [
+          "Define f(x) = (3x^2 + 9x + 17)/(3x^2 + 9x + 7).",
+          "Compute f′(x) via the quotient rule and simplify the numerator of the derivative, which will be a polynomial.",
+          "Set the numerator of f′(x) to zero to find critical points and solve for the corresponding x-values.",
+          "Check that these x-values lie in the domain (denominator ≠ 0).",
+          "Evaluate f(x) at the critical points to find local extrema values.",
+          "Analyze limits of f(x) as x → ±∞ and near points where the denominator is zero to see asymptotic behavior.",
+          "Combine these to determine the global maximum and minimum of f(x), then identify the largest integer not exceeding the global maximum."
+        ],
+        "solution_check": "f'(x) = (6x + 9)(D - N)/D^2 = -10(6x + 9)/D^2, which is zero only at x = -3/2, where f = 41; f → 1 as x → ±∞ and the denominator is never zero. So the maximum is 41.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Find the maximum with the derivative.\n\nReview additions or clarifications:\n- Simplified the derivative using N - D = 10."
+        }
+      },
+      {
+        "approach_id": "A4",
+        "name": "Transform to quadratic form in shifted variable and compare numerator/denominator",
+        "core_idea": "Complete the square in the quadratic terms by shifting x to eliminate the linear term in both numerator and denominator simultaneously. After this substitution, compare the resulting quadratics and express the function as a constant plus a multiple of 1 over a simpler quadratic, then bound that expression geometrically/algebraically.",
+        "plan": [
+          "Perform a change of variables y = x + c to eliminate the linear term from 3x^2 + 9x in both numerator and denominator by choosing c = 3/2 or similar.",
+          "Rewrite the numerator and denominator in terms of y so that each becomes 3y^2 plus a constant (different constants for numerator and denominator).",
+          "Express the function in the new variable y and manipulate it to separate into a constant term plus a fraction with denominator 3y^2 plus some constant.",
+          "Study the sign and minimum value of this denominator in y (using its vertex at y = 0).",
+          "Use these properties to bound the fractional part explicitly as y varies over all reals.",
+          "Translate these bounds back to the original expression to obtain its range.",
+          "Identify the largest integer contained in this range."
+        ],
+        "solution_check": "With y = x + 3/2: 3x^2 + 9x = 3y^2 - 27/4, so the numerator is 3y^2 + 41/4 and the denominator 3y^2 + 1/4. The expression is 1 + 10/(3y^2 + 1/4), largest at y = 0: 41.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Shift the variable to remove the linear terms, then split off a constant.\n\nIssues noted in the review:\n- After the shift it is the same 'constant plus 10 over the denominator' split as A1."
+        }
+      }
+    ],
+    "clustering": {
+      "groups": [
+        {
+          "cluster_id": "C1",
+          "approach_ids": [
+            "A1",
+            "A4"
+          ],
+          "mechanism": "Constant plus a fraction: since the numerator is the denominator plus 10, write the expression as 1 + 10/(3x^2 + 9x + 7) and make the denominator as small as possible. Relies on the numerator minus the denominator being a constant.",
+          "reason": "A4 shifts the variable first, then makes the same split."
+        },
+        {
+          "cluster_id": "C2",
+          "approach_ids": [
+            "A2"
+          ],
+          "mechanism": "Range by discriminant: set the expression equal to k, clear the denominator and require the resulting quadratic in x to have a real solution. Works for any quotient of quadratics.",
+          "reason": "Finds every value the expression can take at once, without simplifying it."
+        },
+        {
+          "cluster_id": "C3",
+          "approach_ids": [
+            "A3"
+          ],
+          "mechanism": "Calculus: differentiate, find the critical point and compare with the behaviour at infinity. Works for any differentiable function.",
+          "reason": "Locates the maximum from the derivative."
+        }
+      ],
+      "unassigned": [],
+      "comparisons": [
+        {
+          "approach_ids": [
+            "A1",
+            "A2"
+          ],
+          "verdict": "different",
+          "reason": "Splitting off a constant versus a discriminant condition on k."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A3"
+          ],
+          "verdict": "different",
+          "reason": "Algebraic split versus the derivative."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A4"
+          ],
+          "verdict": "same",
+          "reason": "The same split into 1 + 10/(denominator); A4 only shifts x first."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A3"
+          ],
+          "verdict": "different",
+          "reason": "Discriminant versus derivative."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "Discriminant versus the shifted split."
+        },
+        {
+          "approach_ids": [
+            "A3",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "Derivative versus the shifted split."
+        }
+      ]
+    },
+    "selection": {
+      "recommendation": "shortlist",
+      "distinct_approach_pair": [
+        "A1",
+        "A2"
+      ],
+      "reason": "A1 (constant plus a fraction) and A2 (discriminant) are valid and genuinely different; A3 (calculus) is a third route. The dataset counts three unique approaches; this draft counts three."
+    },
+    "transformations": {
+      "Tp": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C1"
+          ],
+          "idea": "Reword with new numbers: \"For real t, what is the largest integer that (t^2 + t + 6)/(t^2 + t + 1) can equal?\"\n\nProposed edits: New quadratics (difference 5 instead of 10), a new variable name and new wording. Expected answer 7.",
+          "reason": "The numerator is still the denominator plus a constant, so the expression is 1 + 5/(t^2 + t + 1); the denominator is at least 3/4, so the maximum is 1 + 20/3 = 23/3 and the largest integer value is 7.",
+          "expected_cluster_id": "C1",
+          "open_questions": [
+            "The maximum 23/3 is not an integer; check that 'largest integer it can equal' is worded clearly."
+          ],
+          "variant": null
+        }
+      ],
+      "Tc": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C1"
+          ],
+          "idea": "Change the numerator to 3x^2 + 15x + 17.\n\nProposed edits: The x-coefficient of the numerator changes from 9 to 15; everything else is unchanged. Expected answer 7.",
+          "reason": "The numerator minus the denominator is now 6x + 10, not a constant, so the expression cannot be written as 1 + constant/denominator; making the denominator smallest (x = -3/2) gives 5, which is not the maximum. The discriminant route (C2) gives -3(k - 7)(k + 1) ≥ 0, so the range is [-1, 7] and the answer is 7 (reached at x = -4/3). Calculus (C3) also works.",
+          "expected_cluster_id": "C2",
+          "open_questions": [
+            "Splitting off a linear part, 1 + (6x + 10)/(3x^2 + 9x + 7), is possible but gives no bound by itself; confirm the team does not count that as z still working."
+          ],
+          "variant": null
+        }
+      ]
+    },
+    "expert_review": {
+      "reviewer": null,
+      "decision": "pending",
+      "comments": null
+    }
+  },
+  {
+    "family_id": "train_1566",
+    "source": {
+      "file": "helmsman12/LLM_reasoning_diversity/data/train.jsonl",
+      "problem_id": 1566
+    },
+    "collected_by": "Sidra",
+    "domain": "algebra",
+    "analysis_by": "Sidra; Claude-assisted",
+    "problem": {
+      "statement": "A parabola with equation  $y = x^2 + bx + c$ passes through the points $(2,3)$ and $(4,3)$. What is $c$?",
+      "reference_answer": "11",
+      "interpretation_notes": [
+        "The x^2 coefficient is 1, so b and c are the only unknowns."
+      ]
+    },
+    "approaches": [
+      {
+        "approach_id": "A1",
+        "name": "Solve Two Linear Equations in b and c",
+        "core_idea": "Use the condition that the two given points lie on the parabola to generate two linear equations in b and c, then eliminate b to solve for c directly.",
+        "plan": [
+          "Substitute (2,3) into y = x^2 + bx + c to obtain one equation in b and c.",
+          "Substitute (4,3) into y = x^2 + bx + c to obtain a second equation in b and c.",
+          "Write both equations explicitly and subtract one from the other to eliminate c and solve for b.",
+          "Substitute the found value of b back into either original equation to solve for c.",
+          "State the resulting value of c."
+        ],
+        "solution_check": "(2,3): 4 + 2b + c = 3. (4,3): 16 + 4b + c = 3. Subtracting: 12 + 2b = 0, so b = -6; then c = 3 - 4 + 12 = 11.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Substitute both points and solve the two linear equations."
+        }
+      },
+      {
+        "approach_id": "A2",
+        "name": "Use Symmetry and Vertex x-Coordinate",
+        "core_idea": "Points with equal y-values on a parabola are symmetric about the axis of symmetry, which gives the x-coordinate of the vertex. Use that to simplify the quadratic and then find c from one point.",
+        "plan": [
+          "Notice the two given points have the same y-coordinate, so they are symmetric about the axis of the parabola.",
+          "Compute the midpoint of x-coordinates 2 and 4 to find the x-coordinate of the vertex.",
+          "Write the axis-of-symmetry condition x_vertex = -b/2 and solve for b using the vertex x-coordinate.",
+          "Substitute this b into y = x^2 + bx + c, then plug in one of the given points to form an equation in c.",
+          "Solve this equation to obtain c."
+        ],
+        "solution_check": "Equal y-values put the axis at x = (2 + 4)/2 = 3, so -b/2 = 3 and b = -6. From (2,3): 4 - 12 + c = 3, so c = 11.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Use the axis of symmetry to find b, then one point to find c."
+        }
+      },
+      {
+        "approach_id": "A3",
+        "name": "Vertex Form via Symmetric Points",
+        "core_idea": "Use the fact that when two points are symmetric about the axis of symmetry, their common y-value equals a(x−h)^2 + k for each, where h is the midpoint of their x-values. Convert to vertex form first, then compare to standard form to get c.",
+        "plan": [
+          "Let the vertex form be y = a(x − h)^2 + k.",
+          "Use the symmetry of points (2,3) and (4,3) to set h as the midpoint of 2 and 4.",
+          "Substitute x = 2 (or 4) and y = 3 into y = a(x − h)^2 + k to get a relation between a and k.",
+          "Rewrite a(x − h)^2 + k as x^2 + bx + c by expanding in terms of a, h, and k.",
+          "Relate coefficients to express b and c in terms of a, h, and k, then use the relation from the point to eliminate a or k as needed and isolate c.",
+          "Solve for c explicitly."
+        ],
+        "solution_check": "With x^2 coefficient 1 and axis x = 3, y = (x - 3)^2 + k. From (2,3): 1 + k = 3, so k = 2. Expanding, y = x^2 - 6x + 11, so c = 11.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Write the parabola in vertex form around the axis, then expand.\n\nReview additions or clarifications:\n- Used a = 1 because the x^2 coefficient is 1."
+        }
+      },
+      {
+        "approach_id": "A4",
+        "name": "Translation to Centered Variable",
+        "core_idea": "Shift the x-variable so that the two given symmetric points become equidistant about zero in the new coordinate, simplifying the quadratic; then translate back to read off c.",
+        "plan": [
+          "Define a new variable t = x − m, where m is the midpoint of 2 and 4, so that the two x-values map to ± the same t.",
+          "Rewrite y as a quadratic in t: y = At^2 + Dt + E (note that symmetry will constrain D).",
+          "Use that both transformed points have y = 3 to deduce conditions on A, D, and E (particularly that D = 0 by symmetry).",
+          "From At^2 + E = 3 at the specific t-values, solve for A and E, identifying E as the y-value at t = 0 in the shifted system.",
+          "Translate back from t to x, expand the expression for y in terms of x, and identify the constant term c.",
+          "Extract c from the expanded form."
+        ],
+        "solution_check": "With t = x - 3 the points become t = ±1, so y = t^2 + Dt + E with D = 0 and 1 + E = 3, E = 2. Back in x: y = (x - 3)^2 + 2 = x^2 - 6x + 11, so c = 11.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Centre the variable at the axis so the linear term vanishes.\n\nIssues noted in the review:\n- Centring at x = 3 is the vertex form of A3 written in a new variable."
+        }
+      }
+    ],
+    "clustering": {
+      "groups": [
+        {
+          "cluster_id": "C1",
+          "approach_ids": [
+            "A1"
+          ],
+          "mechanism": "Two equations: substitute both points to get two linear equations in b and c and solve them. Works for any two points.",
+          "reason": "The only route that does not use the equal heights."
+        },
+        {
+          "cluster_id": "C2",
+          "approach_ids": [
+            "A2"
+          ],
+          "mechanism": "Axis formula: equal y-values mean the points are mirror images, so the axis is x = 3; the formula -b/2 = 3 gives b and one point gives c. Relies on the two points having the same y-value.",
+          "reason": "Uses the symmetry to get b directly from the axis formula."
+        },
+        {
+          "cluster_id": "C3",
+          "approach_ids": [
+            "A3",
+            "A4"
+          ],
+          "mechanism": "Vertex (centred) form: use the symmetry to put the vertex at x = 3, write y = (x - 3)^2 + k, find k from one point and expand to read off c. Relies on the two points having the same y-value.",
+          "reason": "A4 is the vertex form of A3 written in the shifted variable t = x - 3."
+        }
+      ],
+      "unassigned": [],
+      "comparisons": [
+        {
+          "approach_ids": [
+            "A1",
+            "A2"
+          ],
+          "verdict": "different",
+          "reason": "Solving a linear system versus reading b from the axis of symmetry."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A3"
+          ],
+          "verdict": "different",
+          "reason": "Linear system versus vertex form."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "Linear system versus a centred variable."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A3"
+          ],
+          "verdict": "different",
+          "reason": "Both use the axis x = 3; A2 turns it into b with -b/2, A3 rewrites the parabola around its vertex. A reviewer may merge them."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "Axis formula versus a centred variable (same caveat as A2–A3)."
+        },
+        {
+          "approach_ids": [
+            "A3",
+            "A4"
+          ],
+          "verdict": "same",
+          "reason": "The centred variable t = x - 3 is the vertex form in other notation."
+        }
+      ]
+    },
+    "selection": {
+      "recommendation": "shortlist",
+      "distinct_approach_pair": [
+        "A1",
+        "A2"
+      ],
+      "reason": "A1 (two equations) and A2 (axis of symmetry) are valid and genuinely different: only A2 and A3 need the two points to be at the same height. The dataset counts three unique approaches; this draft counts three."
+    },
+    "transformations": {
+      "Tp": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C2"
+          ],
+          "idea": "Reword with new numbers: \"The graph of y = x^2 + bx + c meets the line y = -2 at x = -1 and at x = 5. Find c.\"\n\nProposed edits: The points become (-1, -2) and (5, -2), described as the intersections with a horizontal line. Expected answer -7.",
+          "reason": "The two points still have the same height, so the axis is x = 2; -b/2 = 2 gives b = -4, and 1 + 4 + c = -2 gives c = -7.",
+          "expected_cluster_id": "C2",
+          "open_questions": [
+            "The horizontal-line wording makes the equal heights visible; check that it is a fair paraphrase rather than a hint."
+          ],
+          "variant": null
+        }
+      ],
+      "Tc": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C2"
+          ],
+          "idea": "Change the second point to (4, 5).\n\nProposed edits: The y-value of the second point changes from 3 to 5; everything else is unchanged. Expected answer 9.",
+          "reason": "The points are no longer at the same height, so they are not mirror images and the axis is not at their midpoint (it is actually x = 2.5); using x = 3 anyway gives c = 11, which fails at (4, 5). The vertex-form route (C3) fails for the same reason. Two equations (C1) still work: 4 + 2b + c = 3 and 16 + 4b + c = 5 give b = -5 and c = 9.",
+          "expected_cluster_id": "C1",
+          "open_questions": [
+            "Subtracting A1's two equations reproduces b in the original, so a reviewer may call the symmetry route a shortcut of A1; record the team's view."
+          ],
+          "variant": null
+        }
+      ]
+    },
+    "expert_review": {
+      "reviewer": null,
+      "decision": "pending",
+      "comments": null
+    }
+  },
+  {
+    "family_id": "train_1834",
+    "source": {
+      "file": "helmsman12/LLM_reasoning_diversity/data/train.jsonl",
+      "problem_id": 1834
+    },
+    "collected_by": "Sidra",
+    "domain": "algebra",
+    "analysis_by": "Sidra; Claude-assisted",
+    "problem": {
+      "statement": "What is the value of $\\sqrt{15 - 6\\sqrt{6}} + \\sqrt{15 + 6\\sqrt{6}}$?",
+      "reference_answer": "6",
+      "interpretation_notes": [
+        "Both radicands are positive (6√6 ≈ 14.7 < 15), so both square roots are real and the sum is positive."
+      ]
+    },
+    "approaches": [
+      {
+        "approach_id": "A1",
+        "name": "Express Each Radical as √(a±b) = √m ± √n",
+        "core_idea": "Assume each nested radical simplifies to a sum/difference of square roots of integers, then match coefficients after squaring. Solve for those integers to get a clean expression whose sum simplifies quickly.",
+        "plan": [
+          "Set √(15 − 6√6) = √m − √n with m,n > 0 and m > n.",
+          "Square both sides to obtain 15 − 6√6 = m + n − 2√(mn).",
+          "Equate rational and irrational parts to get a system: m + n = 15 and mn = 54.",
+          "Solve for m and n from this system.",
+          "Similarly, set √(15 + 6√6) = √m + √n and verify it matches with same m,n.",
+          "Add the two simplified expressions to obtain the final value."
+        ],
+        "solution_check": "m + n = 15 and mn = 54 give m = 9 and n = 6. So √(15 - 6√6) = 3 - √6 (positive, since 3 > √6) and √(15 + 6√6) = 3 + √6. The sum is 6.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Un-nest each radical as √m ± √n.\n\nReview additions or clarifications:\n- Checked that 3 - √6 > 0, so it is the correct square root."
+        }
+      },
+      {
+        "approach_id": "A2",
+        "name": "Square the Whole Expression First",
+        "core_idea": "Let the entire expression be x, square it to reduce to a sum of radicals with a product term that simplifies, then solve the resulting simple equation for x, using that x > 0.",
+        "plan": [
+          "Let x = √(15 − 6√6) + √(15 + 6√6).",
+          "Compute x² = (15 − 6√6) + (15 + 6√6) + 2√[(15 − 6√6)(15 + 6√6)].",
+          "Simplify the sum of the first two terms and recognize the product (a−b)(a+b) structure inside the remaining radical.",
+          "Compute (15 − 6√6)(15 + 6√6) using (a² − b²) to get a simple integer under the radical.",
+          "Simplify x² to an integer, then take the positive square root since x is clearly positive.",
+          "Conclude the exact value of x from this equation."
+        ],
+        "solution_check": "x^2 = 30 + 2√((15 - 6√6)(15 + 6√6)) = 30 + 2√(225 - 216) = 30 + 6 = 36. Since x > 0, x = 6.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Square the whole sum; the conjugate product is a whole number."
+        }
+      },
+      {
+        "approach_id": "A3",
+        "name": "Conjugate Pair Symmetry Observation",
+        "core_idea": "Notice that the two terms are conjugates in the inner radicals, suggesting rewriting them as √(a−b) and √(a+b) with a²−b² a perfect square. Exploit this structural symmetry to avoid solving for m,n separately.",
+        "plan": [
+          "Observe that the radicands share the same a = 15 and have opposite ±6√6, suggesting a representation related to (a² − b²) with 6√6 as 2ab.",
+          "Seek integers p,q such that (p±q√6)² produce 15 ± 6√6, i.e., set (p + q√6)² = 15 + 6√6 and match coefficients.",
+          "Compute (p + q√6)² = p² + 6q² + 2pq√6 and equate rational and irrational parts to obtain a system: p² + 6q² = 15 and 2pq = 6.",
+          "Solve this system for integer p,q.",
+          "Use these p,q to express √(15 ± 6√6) as p ± q√6 directly.",
+          "Add the resulting conjugate expressions and simplify to get the final value."
+        ],
+        "solution_check": "(p + q√6)^2 = p^2 + 6q^2 + 2pq√6 = 15 + 6√6 gives pq = 3 and p^2 + 6q^2 = 15, so p = 3 and q = 1. Then √(15 ± 6√6) = 3 ± √6 and the sum is 6.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Write each radicand as (p ± q√6)^2.\n\nIssues noted in the review:\n- The same 'write each radicand as a perfect square' idea as A1, with the square written as (p + q√6)^2 instead of (√m ± √n)^2."
+        }
+      },
+      {
+        "approach_id": "A4",
+        "name": "Use a General Identity for Sums of Conjugate Nested Radicals",
+        "core_idea": "Use the template identity √(a−2√b) + √(a+2√b) = √(2a + 2√(a²−4b)) and specialize it to the given numbers, then simplify the resulting radical step by step.",
+        "plan": [
+          "Recall or derive the identity: for suitable a,b, (√(a−2√b) + √(a+2√b))² = 2a + 2√(a²−4b).",
+          "Match 15 ± 6√6 to a ± 2√b, giving equations 2√b = 6√6 and solve for b, then read off a.",
+          "Apply the identity with these a,b to express the given sum as √(2a + 2√(a²−4b)).",
+          "Simplify a² − 4b explicitly; it should become a perfect square, making the inner radical easy.",
+          "Simplify the outer square root to a standard integer or simple radical expression.",
+          "Conclude the exact value of the original sum from this simplification."
+        ],
+        "solution_check": "With 2√b = 6√6, b = 54 and a = 15. The identity gives √(2a + 2√(a^2 - 4b)) = √(30 + 2√9) = √36 = 6.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Apply the general identity for a sum of conjugate nested radicals.\n\nIssues noted in the review:\n- The identity is A2's squaring done once in general."
+        }
+      }
+    ],
+    "clustering": {
+      "groups": [
+        {
+          "cluster_id": "C1",
+          "approach_ids": [
+            "A1",
+            "A3"
+          ],
+          "mechanism": "Simplify each radical: write each radicand as a perfect square, (√m ± √n)^2 or (p ± q√6)^2, take the square roots and add. Needs each radicand to be the square of a simpler expression.",
+          "reason": "A3 uses a different form of the square but the same idea of un-nesting each radical."
+        },
+        {
+          "cluster_id": "C2",
+          "approach_ids": [
+            "A2",
+            "A4"
+          ],
+          "mechanism": "Square the whole sum: let x be the sum and square it, so the cross term becomes √(product of the radicands); simplify that product and take the positive root. Relies on the two radicands being conjugates, so that their product is a whole number.",
+          "reason": "A4 is the result of A2's squaring stated as a general identity."
+        }
+      ],
+      "unassigned": [],
+      "comparisons": [
+        {
+          "approach_ids": [
+            "A1",
+            "A2"
+          ],
+          "verdict": "different",
+          "reason": "Un-nesting each radical versus squaring the whole sum."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A3"
+          ],
+          "verdict": "same",
+          "reason": "Both un-nest each radical; only the form of the square differs. A reviewer may keep them apart."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "Un-nesting each radical versus a squaring identity."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A3"
+          ],
+          "verdict": "different",
+          "reason": "Squaring the sum versus un-nesting each radical."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A4"
+          ],
+          "verdict": "same",
+          "reason": "The identity is A2's squaring done in general."
+        },
+        {
+          "approach_ids": [
+            "A3",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "Un-nesting each radical versus a squaring identity."
+        }
+      ]
+    },
+    "selection": {
+      "recommendation": "shortlist",
+      "distinct_approach_pair": [
+        "A1",
+        "A2"
+      ],
+      "reason": "A1 (simplify each radical) and A2 (square the whole sum) are valid and genuinely different. The dataset counts three unique approaches; this draft counts two."
+    },
+    "transformations": {
+      "Tp": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C2"
+          ],
+          "idea": "Reword with new numbers and a difference: \"Find the exact value of √(9 + 4√5) − √(9 − 4√5).\"\n\nProposed edits: New radicands (9 ± 4√5) and a difference instead of a sum. Expected answer 4.",
+          "reason": "The radicands are still conjugates, so squaring gives x^2 = 18 - 2√(81 - 80) = 16, and x = 4 because the first root is the larger one.",
+          "expected_cluster_id": "C2",
+          "open_questions": [
+            "With a difference, the sign of the result must be checked before taking the root."
+          ],
+          "variant": null
+        }
+      ],
+      "Tc": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C2"
+          ],
+          "idea": "Replace the second radical by one that is not the conjugate of the first: √(15 - 6√6) + √(11 + 6√2).\n\nProposed edits: The second radicand 15 + 6√6 becomes 11 + 6√2. Expected answer 6 - √6 + √2.",
+          "reason": "The radicands are no longer conjugates: squaring the sum leaves the cross term 2√((15 - 6√6)(11 + 6√2)), and that product is not a whole number, so squaring gives no simpler equation. Simplifying each radical (C1) still works: 15 - 6√6 = (3 - √6)^2 and 11 + 6√2 = (3 + √2)^2, so the value is (3 - √6) + (3 + √2) = 6 - √6 + √2.",
+          "expected_cluster_id": "C1",
+          "open_questions": [
+            "Simplifying the cross term after squaring requires un-nesting the radicals anyway, which is C1; confirm the team counts this as z failing.",
+            "Two numbers in the second radical change; check that the variant still looks similar enough."
+          ],
+          "variant": null
+        }
+      ]
+    },
+    "expert_review": {
+      "reviewer": null,
+      "decision": "pending",
+      "comments": null
+    }
+  },
+  {
+    "family_id": "train_1867",
+    "source": {
+      "file": "helmsman12/LLM_reasoning_diversity/data/train.jsonl",
+      "problem_id": 1867
+    },
+    "collected_by": "Sidra",
+    "domain": "algebra",
+    "analysis_by": "Sidra; Claude-assisted",
+    "problem": {
+      "statement": "For $y=\\frac{1-x}{2x+3}$ and $x\\neq-\\frac{3}{2}$, what is the value of $y$ that is not attainable? Express your answer as a common fraction.",
+      "reference_answer": "-\\frac12",
+      "interpretation_notes": [
+        "The question asks for the single real value that y never takes; x = -3/2 is excluded from the domain."
+      ]
+    },
+    "approaches": [
+      {
+        "approach_id": "A1",
+        "name": "Algebraic Solve-for-x and Domain Restriction",
+        "core_idea": "Treat y as a constant, solve the equation y = (1 - x)/(2x + 3) for x in terms of y, and then determine for which y this x-expression becomes invalid (e.g., division by zero). That y is not attainable.",
+        "plan": [
+          "Start with y = (1 - x)/(2x + 3).",
+          "Cross-multiply to get an equation linear in x: y(2x + 3) = 1 - x.",
+          "Collect x-terms on one side and constants on the other to express x as a rational function of y.",
+          "Simplify to obtain x in the form x = (Ay + B)/(Cy + D).",
+          "Determine for which y the denominator (Cy + D) = 0, since that would make x undefined.",
+          "Conclude that this y-value (making the inverse expression invalid) is the unattainable y-value of the original function."
+        ],
+        "solution_check": "y(2x + 3) = 1 - x gives x(2y + 1) = 1 - 3y, so x = (1 - 3y)/(2y + 1). This fails only when 2y + 1 = 0, i.e. y = -1/2 (then the equation reads 0 = 5/2). So y = -1/2 is not attainable.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Solve for x and find the y for which no x exists."
+        }
+      },
+      {
+        "approach_id": "A2",
+        "name": "Function as Mobius Transformation (Range via Non-attainable Horizontal Line)",
+        "core_idea": "Recognize y = (1 - x)/(2x + 3) as a linear fractional (Mobius) transformation whose graph is a hyperbola. Determine the horizontal asymptote in y, which corresponds to a y-value never reached by the function, then confirm algebraically.",
+        "plan": [
+          "Identify the function as a ratio of linear functions in x: y(x) = (a x + b)/(c x + d) with constants a,b,c,d.",
+          "Recall that for such a function with c ≠ 0, its graph approaches a horizontal asymptote y = a/c that is never actually achieved if the equation y = a/c has no solution for x in the original function.",
+          "Compute the limiting behavior of y as x → ±∞ by comparing leading terms, obtaining a candidate horizontal asymptote y = L.",
+          "Check whether setting y = L in (1 - x)/(2x + 3) leads to a contradiction (e.g., all x cancel leaving a false statement).",
+          "Conclude that this asymptotic y-value is not in the range of the function, hence is the unattainable y."
+        ],
+        "solution_check": "As x → ±∞, y → -1/2 (the ratio of the leading coefficients). Setting (1 - x)/(2x + 3) = -1/2 gives 2 - 2x = -2x - 3, i.e. 2 = -3, which is impossible. So y = -1/2 is never reached.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Identify the horizontal asymptote and check that it is never reached.\n\nReview additions or clarifications:\n- Checked that y = -1/2 has no solution."
+        }
+      },
+      {
+        "approach_id": "A3",
+        "name": "Range from Invertibility and Determinant Condition",
+        "core_idea": "View the transformation x ↦ y as a projective linear map with matrix [[-1,1],[2,3]]. Use the fact that such maps are bijections on the extended real line except for a single excluded value corresponding to the pole (denominator zero), and find which y is ‘sent to infinity’.",
+        "plan": [
+          "Associate the map x ↦ (1 - x)/(2x + 3) with the matrix M = [[-1,1],[2,3]].",
+          "Recall that this defines a bijection on the extended real line ℝ ∪ {∞}, mapping one finite value to ∞ (where denominator is zero) and mapping ∞ to the leading-coefficient ratio.",
+          "Identify x = -3/2 as the unique point mapped to y = ∞ (denominator zero).",
+          "Compute the image of x = ∞ under the map by taking the ratio of leading coefficients of numerator and denominator: y∞ = (coefficient of x in numerator)/(coefficient of x in denominator).",
+          "Interpret this y∞ as the value in the codomain corresponding to x = ∞; since there is no finite x that maps to this same y, this y is the excluded point from the range on ℝ.",
+          "State that this particular finite y-value is not attainable by any real x ≠ -3/2."
+        ],
+        "solution_check": "The map x ↦ (-x + 1)/(2x + 3) has matrix [[-1, 1], [2, 3]] with determinant -5 ≠ 0, so it is a bijection of the extended real line. It sends x = -3/2 to ∞ and ∞ to -1/2, so -1/2 is the one real value that no real x reaches.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Use the projective-map view: the image of ∞ is the missing value.\n\nIssues noted in the review:\n- Uses the same fact as A2 (the value at infinity is the missing value) in projective language."
+        }
+      },
+      {
+        "approach_id": "A4",
+        "name": "Range via Contradiction: Assume Arbitrary y is Attainable",
+        "core_idea": "Assume a generic y0 is in the range and derive conditions on y0 for which the assumption fails. Identifying for which y0 the defining equation has no real solution for x gives precisely the unattainable y-value.",
+        "plan": [
+          "Let y0 be an arbitrary real number and assume there exists x such that y0 = (1 - x)/(2x + 3).",
+          "Cross-multiply to obtain a linear equation in x: y0(2x + 3) = 1 - x.",
+          "Rearrange to isolate x, getting x multiplied by some expression in y0 on one side and constants on the other.",
+          "Observe that solving for x requires dividing by a coefficient that depends on y0.",
+          "Determine for which y0 that coefficient equals zero, making it impossible to solve for x while still satisfying the original equation.",
+          "Argue that for all other y0 the equation is solvable, but for this special y0 it leads to a contradiction (e.g., 0 = nonzero), so that y0 is not in the range.",
+          "Conclude this special y0 is the unattainable y-value."
+        ],
+        "solution_check": "If y0 is attained, y0(2x + 3) = 1 - x gives x(2y0 + 1) = 1 - 3y0. For y0 = -1/2 this reads 0 = 5/2, a contradiction; for every other y0 there is a solution x ≠ -3/2. So only -1/2 is unattainable.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "Assume a value is attained and find when that leads to a contradiction.\n\nIssues noted in the review:\n- The same solve-for-x argument as A1, phrased as a proof by contradiction."
+        }
+      }
+    ],
+    "clustering": {
+      "groups": [
+        {
+          "cluster_id": "C1",
+          "approach_ids": [
+            "A1",
+            "A4"
+          ],
+          "mechanism": "Solve for x: treat y as fixed, solve y(2x + 3) = 1 - x for x, and find the y for which no x exists (the coefficient of x vanishes). Works whenever y = f(x) can be solved for x.",
+          "reason": "A4 is A1 phrased as a contradiction."
+        },
+        {
+          "cluster_id": "C2",
+          "approach_ids": [
+            "A2",
+            "A3"
+          ],
+          "mechanism": "Value at infinity: a ratio of two linear expressions approaches the ratio of the leading coefficients, -1/2, and never reaches it (horizontal asymptote, or image of ∞). Relies on the function being a ratio of two linear expressions.",
+          "reason": "A3 states A2's asymptote fact in the language of projective maps."
+        }
+      ],
+      "unassigned": [],
+      "comparisons": [
+        {
+          "approach_ids": [
+            "A1",
+            "A2"
+          ],
+          "verdict": "different",
+          "reason": "Solving for x versus the horizontal asymptote."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A3"
+          ],
+          "verdict": "different",
+          "reason": "Solving for x versus the image of ∞ under a projective map."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A4"
+          ],
+          "verdict": "same",
+          "reason": "The same solve-for-x argument, once directly and once by contradiction."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A3"
+          ],
+          "verdict": "same",
+          "reason": "Both identify the missing value as the value at infinity; A3 uses projective language. A reviewer may keep them apart."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "Horizontal asymptote versus solving for x by contradiction."
+        },
+        {
+          "approach_ids": [
+            "A3",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "Projective image of ∞ versus solving for x."
+        }
+      ]
+    },
+    "selection": {
+      "recommendation": "shortlist",
+      "distinct_approach_pair": [
+        "A1",
+        "A2"
+      ],
+      "reason": "A1 (solve for x) and A2 (horizontal asymptote) are valid and genuinely different. The dataset counts three unique approaches; this draft counts two."
+    },
+    "transformations": {
+      "Tp": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C2"
+          ],
+          "idea": "Reword with new numbers: \"Which real number is never an output of g(t) = (4t + 1)/(3 - 2t)?\"\n\nProposed edits: New linear expressions, a new variable name and new wording. Expected answer -2.",
+          "reason": "g is still a ratio of two linear expressions, so it approaches the ratio of the leading coefficients, 4/(-2) = -2, and never reaches it: g(t) = -2 would give 4t + 1 = 4t - 6, which is impossible.",
+          "expected_cluster_id": "C2",
+          "open_questions": [
+            "Check that the domain restriction t ≠ 3/2 is stated or implied."
+          ],
+          "variant": null
+        }
+      ],
+      "Tc": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C2"
+          ],
+          "idea": "Square x in the numerator: \"For y = (1 - x^2)/(2x + 3) and x ≠ -3/2, which values of y are not attainable?\"\n\nProposed edits: 1 - x becomes 1 - x^2, and 'the value' becomes 'the values'. Expected answer the open interval ((3 - √5)/2, (3 + √5)/2).",
+          "reason": "The function is no longer a ratio of two linear expressions: it has no horizontal asymptote (only a slanted one), and the missing values form a whole interval, which no 'value at infinity' argument can produce. Solving for x (C1) still works: y(2x + 3) = 1 - x^2 gives x^2 + 2yx + (3y - 1) = 0, which has a real solution exactly when y^2 - 3y + 1 ≥ 0, so the unattainable values are (3 - √5)/2 < y < (3 + √5)/2.",
+          "expected_cluster_id": "C1",
+          "open_questions": [
+            "The answer changes from one number to an interval and the question must say 'values'; confirm the variant still looks similar enough."
+          ],
+          "variant": null
+        }
+      ]
+    },
+    "expert_review": {
+      "reviewer": null,
+      "decision": "pending",
+      "comments": null
+    }
+  }
+]
