@@ -1,0 +1,1070 @@
+[
+  {
+    "family_id": "train_0081",
+    "source": {
+      "file": "helmsman12/LLM_reasoning_diversity/data/train.jsonl",
+      "problem_id": 81
+    },
+    "collected_by": "Acile Hayek",
+    "domain": "Statistics and probability",
+    "analysis_by": "Acile Hayek",
+    "problem": {
+      "statement": "A radio program has a quiz consisting of $3$ multiple-choice questions, each with $3$ choices. A contestant wins if he or she gets $2$ or more of the questions right. The contestant answers randomly to each question. What is the probability of winning?",
+      "reference_answer": "\\frac{7}{27}",
+      "interpretation_notes": [
+        "Random selection or pairing means uniform over the stated finite sample space. Standard dice and random quiz guesses use the source’s usual fair/independent interpretation.",
+        "In this revision, Tc is constructed directly from the proposed Tp question in transformations.Tp[0].idea. The same C1 target cluster is used for both."
+      ]
+    },
+    "approaches": [
+      {
+        "approach_id": "A1",
+        "name": "Direct binomial computation",
+        "core_idea": "Model the number of correct answers as a binomial random variable with n=3 trials and success probability p=1/3 per trial. Then sum the probabilities of getting exactly 2 and exactly 3 correct answers.",
+        "plan": [
+          "Define a ‘success’ as answering a question correctly; note p=1/3, q=2/3, and 3 questions so n=3",
+          "Recognize the number of correct answers X follows Binomial(n=3,p=1/3)",
+          "Write P(X=k) = C(3,k) (1/3)^k (2/3)^{3-k} for k=0,1,2,3",
+          "Compute P(X=2) via the binomial formula",
+          "Compute P(X=3) via the binomial formula",
+          "Add P(X=2)+P(X=3) to get the winning probability"
+        ],
+        "solution_check": "Let X count correct answers. Independent uniform choices make X binomial with n=3,p=1/3. P(X≥2)=C(3,2)(1/3)^2(2/3)+(1/3)^3=6/27+1/27=7/27.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      },
+      {
+        "approach_id": "A2",
+        "name": "Complementary counting via binomial",
+        "core_idea": "Instead of adding the probabilities of 2 and 3 correct, compute 1 minus the probability that the contestant gets 0 or 1 correct answer. Still use the binomial framework but focus on the complement event.",
+        "plan": [
+          "Define X as the number of correct answers with X~Binomial(3,1/3)",
+          "Express the winning probability as P(X≥2) = 1 − P(X≤1)",
+          "Compute P(X=0) = C(3,0)(1/3)^0(2/3)^3",
+          "Compute P(X=1) = C(3,1)(1/3)^1(2/3)^2",
+          "Add P(X=0)+P(X=1) to get P(X≤1)",
+          "Subtract this sum from 1 to obtain the winning probability"
+        ],
+        "solution_check": "The losing probability is P(X=0)+P(X=1)=(2/3)^3+3(1/3)(2/3)^2=8/27+12/27=20/27. Its complement is 7/27.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      },
+      {
+        "approach_id": "A3",
+        "name": "Outcome-space enumeration",
+        "core_idea": "Work in the discrete sample space of all possible answer patterns. Each question has 3 equally likely choices, so there are 3^3 total outcomes. Count directly how many outcome patterns correspond to exactly 2 and exactly 3 correct answers, then divide by the total outcomes.",
+        "plan": [
+          "Note each of 3 questions has 3 choices, giving 3^3 total equally likely answer combinations",
+          "Count the number of combinations with all 3 answers correct (only 1 pattern)",
+          "For exactly 2 correct: choose which 2 questions are correct (C(3,2) ways), and observe the third (incorrect) question has 2 wrong options",
+          "Multiply to get the number of patterns with exactly 2 correct",
+          "Add the counts for exactly 2 and exactly 3 correct to get total winning patterns",
+          "Divide the winning pattern count by 3^3 to obtain the probability"
+        ],
+        "solution_check": "There are 3^3=27 equally likely answer strings. One string gets all answers correct. Exactly two correct gives C(3,2)·2=6 strings, since the remaining answer has two wrong options. Thus the win probability is (1+6)/27=7/27.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      },
+      {
+        "approach_id": "A4",
+        "name": "Sequential probability tree",
+        "core_idea": "Represent the quiz as a three-level probability tree where each level corresponds to one question being right or wrong. Then systematically aggregate the probabilities of all paths leading to at least 2 correct answers.",
+        "plan": [
+          "Draw a tree: from the start branch to Correct (prob 1/3) and Wrong (prob 2/3) for Q1, and similarly for Q2 and Q3 from each node",
+          "Label each path with a triple (C/W) indicating correctness per question",
+          "Compute the probability of each leaf as the product of its three step probabilities",
+          "Identify the leaves with at least 2 C's (i.e., patterns with exactly 2 or 3 correct answers)",
+          "Sum the probabilities of these identified leaves to get the winning probability"
+        ],
+        "solution_check": "The winning correctness paths are CCC,CCW,CWC,WCC. The first has probability (1/3)^3=1/27; each other path has probability (1/3)^2(2/3)=2/27. Adding the four path masses gives 7/27.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      }
+    ],
+    "clustering": {
+      "groups": [
+        {
+          "cluster_id": "C1",
+          "approach_ids": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "mechanism": "Independent identical trials and binomial position counting",
+          "reason": "A1 uses the binomial PMF, A2 sums its complementary tail, and A3 counts positions of correct answers with the same two wrong choices per wrong position. All rely on independent guesses and identical correctness probability 1/3."
+        },
+        {
+          "cluster_id": "C2",
+          "approach_ids": [
+            "A4"
+          ],
+          "mechanism": "Sequential probability tree with conditional branches",
+          "reason": "Track each answer choice and sum the probabilities of winning paths. Conditional probabilities can depend on earlier choices, so this representation can handle a constrained guessing process."
+        }
+      ],
+      "unassigned": [],
+      "comparisons": [
+        {
+          "approach_ids": [
+            "A1",
+            "A2"
+          ],
+          "verdict": "same",
+          "reason": "A1 uses the binomial PMF, A2 sums its complementary tail, and A3 counts positions of correct answers with the same two wrong choices per wrong position. All rely on independent guesses and identical correctness probability 1/3."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A3"
+          ],
+          "verdict": "same",
+          "reason": "A1 uses the binomial PMF, A2 sums its complementary tail, and A3 counts positions of correct answers with the same two wrong choices per wrong position. All rely on independent guesses and identical correctness probability 1/3."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "A1 uses the binomial PMF, A2 sums its complementary tail, and A3 counts positions of correct answers with the same two wrong choices per wrong position. All rely on independent guesses and identical correctness probability 1/3. Track each answer choice and sum the probabilities of winning paths. Conditional probabilities can depend on earlier choices, so this representation can handle a constrained guessing process."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A3"
+          ],
+          "verdict": "same",
+          "reason": "A1 uses the binomial PMF, A2 sums its complementary tail, and A3 counts positions of correct answers with the same two wrong choices per wrong position. All rely on independent guesses and identical correctness probability 1/3."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "A1 uses the binomial PMF, A2 sums its complementary tail, and A3 counts positions of correct answers with the same two wrong choices per wrong position. All rely on independent guesses and identical correctness probability 1/3. Track each answer choice and sum the probabilities of winning paths. Conditional probabilities can depend on earlier choices, so this representation can handle a constrained guessing process."
+        },
+        {
+          "approach_ids": [
+            "A3",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "A1 uses the binomial PMF, A2 sums its complementary tail, and A3 counts positions of correct answers with the same two wrong choices per wrong position. All rely on independent guesses and identical correctness probability 1/3. Track each answer choice and sum the probabilities of winning paths. Conditional probabilities can depend on earlier choices, so this representation can handle a constrained guessing process."
+        }
+      ]
+    },
+    "selection": {
+      "recommendation": "shortlist",
+      "distinct_approach_pair": [
+        "A1",
+        "A4"
+      ],
+      "reason": "The worked source solutions support the target mechanism and an alternative mechanism. The target is the independent-trial/binomial pattern-counting mechanism, rather than every possible finite enumeration. Explicit enumeration of the new constrained permutations is the alternative model."
+    },
+    "transformations": {
+      "Tp": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C1"
+          ],
+          "idea": "A five-character access code is generated by choosing each character independently and uniformly from A, B, C, and D. A gate compares it with a fixed secret code of the same length and opens if at most one position differs. What is the probability that the gate opens?",
+          "reason": "At each position, matching the fixed secret character is an independent success with probability 1/4. At most one mismatch means at least four successes in five trials. The original binomial position-counting method gives C(5,4)(1/4)^4(3/4)+(1/4)^5. This is (15+1)/4^5=1/64. The code comparison changes the setting and wording while preserving the independent equal-probability success model.",
+          "expected_cluster_id": "C1",
+          "open_questions": [
+            "Independent external solver challenge testing and expert review remain pending.",
+            "Confirm this problem ID is unclaimed in the team ownership list."
+          ],
+          "variant": null
+        }
+      ],
+      "Tc": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C1"
+          ],
+          "idea": "A five-character access code is generated from A, B, C, and D. The first character is uniform among the four letters. Each later character is uniform among the three letters different from the immediately preceding character. The gate compares the generated code with the fixed secret ABCDA and opens if at most one position differs. What is the probability that the gate opens?",
+          "reason": "Parent question: transformations.Tp[0].idea. Retain five characters, the four-letter alphabet, comparison against a fixed five-character secret, and the at-most-one-mismatch rule. Specify the secret as ABCDA and replace independent character generation with the rule that consecutive characters differ. Target strategy Z: Independent identical trials and binomial position counting for matches to a fixed code. Why Z fails: Every code position still has a uniform marginal letter distribution, so its match probability is 1/4. However positions are dependent. For the specific secret ABCDA, simultaneous matches at the first two positions have probability (1/4)(1/3)=1/12, whereas independence would require (1/4)^2=1/16. Consequently the Tp Binomial(5,1/4) model is invalid even though every individual match probability is unchanged. Target-cluster members: A1’s binomial PMF and A2’s binomial complementary tail both assume independent correctness events. A3’s fixed count C(5,4)·3 independently fills the single wrong position; adjacency restrictions leave two wrong letters at an endpoint but only one at an interior position. The 4^5 equally likely original strings are replaced by 4·3^4 allowed strings. The unchanged target probability 1/64 is incorrect. Alternative strategy: Conditional path counting with previous-letter state and mismatch count. Worked solution: 1. The process produces each code with unequal consecutive letters with probability (1/4)(1/3)^4=1/324. Thus 324 complete strings are equally likely. 2. The exact secret ABCDA satisfies the generation rule and contributes one winning string. 3. For exactly one mismatch at position 1, the replacement must differ from both the correct A and the next B, leaving C or D. Position 5 likewise permits B or C, giving two endpoint replacements at each end. 4. For a mismatch at an interior position, the two neighboring secret letters are distinct. Avoiding both neighbors and the correct letter leaves one alternative: position 2 allows D, position 3 allows A, and position 4 allows B. 5. Exactly one mismatch therefore gives 2+1+1+1+2=7 strings. Including the exact match gives 8 winning strings, and P(open)=8/324=2/81. 6. The source conditional-tree method can generate the same count by tracking the previous letter and the mismatch total. Exact answer: 2/81. Method scope: The target is the independent-trial/binomial mechanism shared by A1–A3. General enumeration of constrained strings is still possible and is the alternative. It uses the changed sequence model rather than a new value of p in the binomial formula.",
+          "expected_cluster_id": "C2",
+          "open_questions": [
+            "Independent external-model challenge testing and expert review remain pending."
+          ],
+          "variant": null
+        }
+      ]
+    },
+    "expert_review": {
+      "reviewer": null,
+      "decision": "pending",
+      "comments": null
+    }
+  },
+  {
+    "family_id": "train_0319",
+    "source": {
+      "file": "helmsman12/LLM_reasoning_diversity/data/train.jsonl",
+      "problem_id": 319
+    },
+    "collected_by": "Acile Hayek",
+    "domain": "Statistics and probability",
+    "analysis_by": "Acile Hayek",
+    "problem": {
+      "statement": "What is the average number of pairs of consecutive integers in a randomly selected subset of $5$ distinct integers chosen from the set $\\{ 1, 2, 3, \\dots, 30\\}$? (For example the set $\\{1, 17, 18, 19, 30\\}$ has $2$ pairs of consecutive integers.)",
+      "reference_answer": "\\frac{2}{3}",
+      "interpretation_notes": [
+        "Random selection or pairing means uniform over the stated finite sample space. ",
+        "In this revision, Tc is constructed directly from the proposed Tp question in transformations.Tp[0].idea. The same C1 target cluster is used for both."
+      ]
+    },
+    "approaches": [
+      {
+        "approach_id": "A1",
+        "name": "Linearity of Expectation via Indicator Variables",
+        "core_idea": "Model each possible consecutive pair (1,2), (2,3), …, (29,30) with an indicator random variable that is 1 if the pair is fully contained in the chosen 5-set, and 0 otherwise. Use linearity of expectation to sum the probabilities that each pair appears, without considering overlaps or dependence.",
+        "plan": [
+          "Define for each i=1,…,29 an indicator variable Xi that equals 1 if both i and i+1 are in the chosen subset, and 0 otherwise.",
+          "Express the total number of consecutive pairs in the subset as X = X1 + X2 + … + X29.",
+          "Use linearity of expectation: E[X] = Σ E[Xi] over i=1 to 29.",
+          "Compute E[Xi] as the probability that both i and i+1 are chosen in a random 5-element subset of {1,…,30}.",
+          "Recognize that this probability is the same for each i, and compute it via combinations (choose the remaining 3 elements from the other 28).",
+          "Multiply this common probability by 29 to obtain E[X]."
+        ],
+        "solution_check": "For i=1,...,29, let I_i indicate that both i and i+1 are selected. The adjacency count is X=ΣI_i. Each pair is present with probability C(28,3)/C(30,5)=5·4/(30·29)=2/87. Thus E[X]=29·2/87=2/3.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      },
+      {
+        "approach_id": "A2",
+        "name": "Direct Counting by Number of Pairs (Casework on k)",
+        "core_idea": "Partition all 5-element subsets according to how many consecutive pairs they contain (0,1,2,…). For each k, count how many subsets have exactly k consecutive pairs, then form the weighted average. This is a more brute-force but structurally explicit counting approach.",
+        "plan": [
+          "Let Nk be the number of 5-element subsets that contain exactly k pairs of consecutive integers.",
+          "Determine the possible values of k by structural reasoning about how many consecutive adjacencies a 5-set on a line can have (e.g., relate to runs/blocks).",
+          "For each feasible k, classify the patterns of runs that yield k consecutive pairs, such as a single run of length r, two runs, etc.",
+          "Within each pattern, count how many placements are possible along {1,…,30}, taking care of boundary effects and ensuring elements remain distinct and within range.",
+          "Sum these to obtain Nk for each k, then compute the total number of 5-element subsets N = C(30,5).",
+          "Compute the expected number of pairs as (Σ k·Nk)/N over all feasible k."
+        ],
+        "solution_check": "Let r be the number of runs among the five selected integers. There are 5−r adjacencies. Choose the r positive run lengths in C(4,r−1) ways and place the runs with separating gaps in C(26,r) ways. For r=1,...,5, the counts are 26,1300,15600,59800,65780. Their total is C(30,5)=142506 and their adjacency-weighted sum is 95004. Therefore E[X]=95004/142506=2/3.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      },
+      {
+        "approach_id": "A3",
+        "name": "Stars-and-Bars with Gaps Around Runs",
+        "core_idea": "Encode a 5-element subset by lengths of runs of consecutive integers and the gaps between them. Then express the number of consecutive pairs as a simple function of the run lengths. Count all compositions consistent with each possible set of run lengths, map to placements in {1,…,30}, and average.",
+        "plan": [
+          "Observe that any 5-element subset can be uniquely decomposed into r runs of consecutive integers with lengths ℓ1,…,ℓr satisfying ℓ1+…+ℓr=5, where each ℓj ≥1.",
+          "Note that the number of consecutive pairs in such a subset is (ℓ1−1)+…+(ℓr−1) = 5−r, so classifying by run count r is equivalent to classifying by number of pairs.",
+          "For each r (and corresponding distributions of ℓj), introduce nonnegative gap variables between and around runs so that the total length including gaps matches the fixed outer range from 1 to 30.",
+          "Use stars-and-bars (or equivalent integer-composition counting) to count how many placements of runs on the 1–30 line correspond to a given run structure.",
+          "Sum counts over all run-structure patterns for each r, derive the number of subsets with a given number of pairs, and then compute the expectation as a weighted average.",
+          "Normalize by the total number of 5-element subsets C(30,5)."
+        ],
+        "solution_check": "For r runs, the run lengths form a composition of 5, giving C(4,r−1). The 25 unselected positions must include r−1 mandatory separating gaps. Distribute the remaining 26−r unselected positions into r+1 exterior/interior gap locations, giving C(26,r). Summing (5−r)C(4,r−1)C(26,r) and dividing by C(30,5) yields 2/3.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      },
+      {
+        "approach_id": "A4",
+        "name": "Expected Adjacencies from Random Ordering Idea",
+        "core_idea": "Think of first choosing a random 5-element subset, then placing its elements in sorted (increasing) order. The number of consecutive integer pairs equals the number of adjacent positions in this ordered 5-tuple where the difference is exactly 1. Compute the expected count of such adjacencies by symmetry over positions and difference distributions.",
+        "plan": [
+          "Recognize that within any chosen 5-element subset, sorting it gives x1 < x2 < x3 < x4 < x5, and the number of consecutive pairs is the count of indices j with xj+1 = xj + 1.",
+          "Note that there are 4 adjacent gaps (x2−x1,…,x5−x4), and by symmetry these gaps have identical distributions over all random 5-element subsets.",
+          "Introduce an indicator Yj that is 1 if gap j is exactly 1, and 0 otherwise, so total pairs = Y1+…+Y4.",
+          "Use linearity of expectation: E[total pairs] = 4·P(x2−x1 = 1), since each gap is identically distributed by symmetry.",
+          "Compute P(x2−x1 = 1) by counting 5-element subsets whose two smallest elements are consecutive i,i+1, then normalizing by C(30,5).",
+          "Multiply this probability by 4 to get the overall expected number of consecutive pairs."
+        ],
+        "solution_check": "Sort the selected labels as x1<...<x5. Let g0=x1−1, gj=x_(j+1)−xj−1 for j=1,...,4, and g5=30−x5. This is a bijection with six-part weak compositions of 25. These six gap variables are exchangeable. For any one gap, P(gj=0)=C(29,4)/C(30,5)=1/6. Each of the four internal zero gaps is one adjacency, so linearity gives 4/6=2/3.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      }
+    ],
+    "clustering": {
+      "groups": [
+        {
+          "cluster_id": "C1",
+          "approach_ids": [
+            "A1",
+            "A4"
+          ],
+          "mechanism": "Sum local adjacency indicators to obtain a mean",
+          "reason": "A1 sums over the 29 neighboring label pairs. A4 sums over the four gaps between sorted selected labels. Both replace the mean of a count by a sum of single-adjacency probabilities."
+        },
+        {
+          "cluster_id": "C2",
+          "approach_ids": [
+            "A2",
+            "A3"
+          ],
+          "mechanism": "Count samples by runs and separating gaps",
+          "reason": "A2 classifies by the number and lengths of runs. A3 implements that classification with compositions and gaps. Both construct the distribution of the number of adjacencies, then take a weighted average."
+        }
+      ],
+      "unassigned": [],
+      "comparisons": [
+        {
+          "approach_ids": [
+            "A1",
+            "A2"
+          ],
+          "verdict": "different",
+          "reason": "A1 sums over the 29 neighboring label pairs. A4 sums over the four gaps between sorted selected labels. Both replace the mean of a count by a sum of single-adjacency probabilities. A2 classifies by the number and lengths of runs. A3 implements that classification with compositions and gaps. Both construct the distribution of the number of adjacencies, then take a weighted average."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A3"
+          ],
+          "verdict": "different",
+          "reason": "A1 sums over the 29 neighboring label pairs. A4 sums over the four gaps between sorted selected labels. Both replace the mean of a count by a sum of single-adjacency probabilities. A2 classifies by the number and lengths of runs. A3 implements that classification with compositions and gaps. Both construct the distribution of the number of adjacencies, then take a weighted average."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A4"
+          ],
+          "verdict": "same",
+          "reason": "A1 sums over the 29 neighboring label pairs. A4 sums over the four gaps between sorted selected labels. Both replace the mean of a count by a sum of single-adjacency probabilities."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A3"
+          ],
+          "verdict": "same",
+          "reason": "A2 classifies by the number and lengths of runs. A3 implements that classification with compositions and gaps. Both construct the distribution of the number of adjacencies, then take a weighted average."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "A2 classifies by the number and lengths of runs. A3 implements that classification with compositions and gaps. Both construct the distribution of the number of adjacencies, then take a weighted average. A1 sums over the 29 neighboring label pairs. A4 sums over the four gaps between sorted selected labels. Both replace the mean of a count by a sum of single-adjacency probabilities."
+        },
+        {
+          "approach_ids": [
+            "A3",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "A2 classifies by the number and lengths of runs. A3 implements that classification with compositions and gaps. Both construct the distribution of the number of adjacencies, then take a weighted average. A1 sums over the 29 neighboring label pairs. A4 sums over the four gaps between sorted selected labels. Both replace the mean of a count by a sum of single-adjacency probabilities."
+        }
+      ]
+    },
+    "selection": {
+      "recommendation": "shortlist",
+      "distinct_approach_pair": [
+        "A1",
+        "A3"
+      ],
+      "reason": "The worked source solutions support the target mechanism and an alternative mechanism. The target is computing the requested answer from the sum of local indicator means. Introducing one global no-adjacency indicator requires calculating its joint event, which is the gap-counting task."
+    },
+    "transformations": {
+      "Tp": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C1"
+          ],
+          "idea": "A 24-character binary record is chosen uniformly from records containing exactly six 1s. A parser scans the record and increments a counter for every occurrence of 11, including overlapping occurrences. What is the mean final counter value?",
+          "reason": "There are 23 adjacent character pairs. Let I_i=1 when positions i and i+1 both contain 1. Exactly six positions are selected uniformly. Therefore P(I_i=1)=C(22,4)/C(24,6)=6·5/(24·23). The parser count is ΣI_i, so its mean is 23·6·5/(24·23)=5/4. Counting overlapping 11 occurrences matches counting neighboring selected integers exactly.",
+          "expected_cluster_id": "C1",
+          "open_questions": [
+            "Independent external solver challenge testing and expert review remain pending.",
+            "Confirm this problem ID is unclaimed in the team ownership list."
+          ],
+          "variant": null
+        }
+      ],
+      "Tc": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C1"
+          ],
+          "idea": "A 24-character binary record is chosen uniformly from records containing exactly six 1s. A parser scans the record and increments a counter for every occurrence of 11, including overlapping occurrences. What is the probability that the final counter value is zero?",
+          "reason": "Parent question: transformations.Tp[0].idea. Retain the same record length, six active bits, parser, overlap convention, and uniform sampling. Ask for the probability of counter value zero instead of its mean. Target strategy Z: Obtain an expected adjacency count by summing local adjacency-indicator probabilities. Why Z fails: The Tp calculation gives a mean counter value of 5/4. The changed question concerns joint absence of all local adjacency events. The events overlap; a run 111 increments two local indicators but is only one record with a positive counter. Therefore the mean cannot be used as the probability of a positive counter. The literal shortcut 1−5/4 would even produce a negative probability. Target-cluster members: A1 sums the probabilities of neighboring positions both being active, and A4 sums the probabilities that sorted-selected-position gaps are zero. Both compute the mean of the adjacency count. Neither sum determines the probability that all relevant gaps are nonzero. They need the joint no-adjacency count supplied by the alternative run/gap mechanism. Alternative strategy: Count globally separated selected positions using a gap-compression bijection. Worked solution: 1. Write the six selected positions as x1<x2<...<x6. A zero parser count requires x_(j+1)≥x_j+2 for all five internal gaps. 2. Set y_j=x_j−(j−1). This is a bijection to unrestricted six-element subsets of {1,...,19}. The inverse is x_j=y_j+(j−1). 3. There are C(19,6)=27132 records with no adjacent 1s and C(24,6)=134596 records overall. 4. The requested probability is 27132/134596=51/253. 5. The compressed-position construction performs a joint gap count; it does not estimate the answer from the mean parser count. Exact answer: 51/253. Method scope: One can define a single indicator for the entire no-adjacency event. Evaluating its probability is precisely the new global counting problem. The original sum of local indicator means is insufficient.",
+          "expected_cluster_id": "C2",
+          "open_questions": [
+            "Independent external-model challenge testing and expert review remain pending."
+          ],
+          "variant": null
+        }
+      ]
+    },
+    "expert_review": {
+      "reviewer": null,
+      "decision": "pending",
+      "comments": null
+    }
+  },
+  {
+    "family_id": "train_1612",
+    "source": {
+      "file": "helmsman12/LLM_reasoning_diversity/data/train.jsonl",
+      "problem_id": 1612
+    },
+    "collected_by": "Acile Hayek",
+    "domain": "Statistics and probability",
+    "analysis_by": "Acile Hayek",
+    "problem": {
+      "statement": "I have 5 marbles numbered 1 through 5 in a bag.  Suppose I take out two different marbles at random.  What is the expected value of the sum of the numbers on the marbles?",
+      "reference_answer": "6",
+      "interpretation_notes": [
+        "Random selection or pairing means uniform over the stated finite sample space. ",
+        "In this revision, Tc is constructed directly from the proposed Tp question in transformations.Tp[0].idea. The same C1 target cluster is used for both."
+      ]
+    },
+    "approaches": [
+      {
+        "approach_id": "A1",
+        "name": "Direct Enumeration of Outcomes",
+        "core_idea": "List all unordered pairs of distinct marbles, compute each pair’s sum, and average these sums using the uniform probability over pairs. This is the most straightforward brute-force expectation computation.",
+        "plan": [
+          "List all \\(\\binom{5}{2}\\) unordered pairs of distinct numbers from {1,2,3,4,5}",
+          "For each pair, compute the sum of its two numbers",
+          "Sum all these pairwise sums",
+          "Divide the total sum by the number of pairs to get the expected value",
+          "Optionally, verify symmetry to check the arithmetic"
+        ],
+        "solution_check": "The ten unordered pairs are 12,13,14,15,23,24,25,34,35,45. Their sums are 3,4,5,6,5,6,7,7,8,9, totaling 60. Dividing by ten gives E[sum]=6.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      },
+      {
+        "approach_id": "A2",
+        "name": "Linearity of Expectation via Indicator Variables",
+        "core_idea": "Express the sum of the two drawn marbles as \\(X_1+X_2\\) and use linearity of expectation. Compute the expected value of each draw directly from the distribution without needing to enumerate combinations.",
+        "plan": [
+          "Let \\(X_1\\) be the value of the first marble and \\(X_2\\) the value of the second marble",
+          "Note that by symmetry, the distribution of each draw (without replacement) has the same mean as a single random marble from {1,2,3,4,5}",
+          "Compute the average value of a single marble: the mean of 1,2,3,4,5",
+          "Use linearity of expectation: \\(E[X_1+X_2] = E[X_1] + E[X_2]\\), with \\(E[X_1] = E[X_2]\\) equal to that single-draw mean",
+          "Multiply the single-draw mean by 2 to get the expected sum"
+        ],
+        "solution_check": "Each draw is marginally uniform on {1,2,3,4,5}, even though the two draws are dependent. Each has expectation (1+2+3+4+5)/5=3. Linearity gives E[X1+X2]=3+3=6.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      },
+      {
+        "approach_id": "A3",
+        "name": "Expected Contribution per Label (Symmetry by Number)",
+        "core_idea": "View the sum as the total contribution of each label 1–5 depending on whether it is chosen. Compute, for each label k, its expected contribution using its selection probability, then sum these contributions.",
+        "plan": [
+          "For each number \\(k\\in\\{1,2,3,4,5\\}\\), define an indicator variable that is 1 if marble k is chosen among the two, 0 otherwise",
+          "Compute the probability that a specific marble (say k) is among the chosen two, using combinatorial reasoning",
+          "Express the total sum of the drawn marbles as \\(\\sum_{k=1}^{5} k \\cdot I_k\\), where \\(I_k\\) is the indicator variable for marble k being chosen",
+          "Use linearity of expectation: \\(E[\\text{sum}] = \\sum_{k=1}^{5} k\\,E[I_k]\\)",
+          "Substitute the selection probability for each \\(E[I_k]\\) (same for all k) and evaluate the resulting simple arithmetic sum"
+        ],
+        "solution_check": "For each label k, its inclusion indicator I_k has mean C(4,1)/C(5,2)=2/5. The selected sum is ΣkI_k, so its expectation is (2/5)(1+2+3+4+5)=6.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      },
+      {
+        "approach_id": "A4",
+        "name": "Condition on First Draw, Then Take Expectation",
+        "core_idea": "Condition on the value drawn first, compute the expected value of the second draw given that first value, then average over the possible first draws using the law of total expectation.",
+        "plan": [
+          "Let the first draw be \\(X_1\\) and the second be \\(X_2\\) so the sum is \\(X_1 + X_2\\)",
+          "For each possible value of \\(X_1 = k\\) (k=1–5), determine the set of remaining marbles and compute the conditional expected value of \\(X_2\\) (the mean of the remaining four numbers)",
+          "Write \\(E[X_1 + X_2] = E[\\,E[X_1 + X_2 \\mid X_1] ]\\) using the law of total expectation",
+          "Note that \\(E[X_1 + X_2 \\mid X_1=k] = k + E[X_2 \\mid X_1=k]\\); plug in the conditional expectation from the previous step",
+          "Average this expression over all k using the distribution of \\(X_1\\) (uniform over 1–5) to obtain the final expected sum"
+        ],
+        "solution_check": "Given first draw k, the remaining labels sum to 15−k and have mean (15−k)/4. Thus E[sum | first=k]=k+(15−k)/4=(3k+15)/4. Average this over k=1,...,5 to obtain (3·3+15)/4=6.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      }
+    ],
+    "clustering": {
+      "groups": [
+        {
+          "cluster_id": "C1",
+          "approach_ids": [
+            "A2",
+            "A3"
+          ],
+          "mechanism": "Additivity of expected selected values",
+          "reason": "A2 adds the marginal expectations of the two draws. A3 adds each fixed label’s expected contribution using its inclusion probability. Both use the fact that the requested statistic is a sum of fixed individual contributions. Independence is unnecessary."
+        },
+        {
+          "cluster_id": "C2",
+          "approach_ids": [
+            "A1"
+          ],
+          "mechanism": "Enumerate the joint unordered sample",
+          "reason": "List all ten equally likely two-element subsets and average the statistic evaluated on each subset."
+        },
+        {
+          "cluster_id": "C3",
+          "approach_ids": [
+            "A4"
+          ],
+          "mechanism": "Condition on the first draw",
+          "reason": "For every first label, average the result over the remaining labels, then average over the first label. This explicitly uses a conditional distribution."
+        }
+      ],
+      "unassigned": [],
+      "comparisons": [
+        {
+          "approach_ids": [
+            "A1",
+            "A2"
+          ],
+          "verdict": "different",
+          "reason": "List all ten equally likely two-element subsets and average the statistic evaluated on each subset. A2 adds the marginal expectations of the two draws. A3 adds each fixed label’s expected contribution using its inclusion probability. Both use the fact that the requested statistic is a sum of fixed individual contributions. Independence is unnecessary."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A3"
+          ],
+          "verdict": "different",
+          "reason": "List all ten equally likely two-element subsets and average the statistic evaluated on each subset. A2 adds the marginal expectations of the two draws. A3 adds each fixed label’s expected contribution using its inclusion probability. Both use the fact that the requested statistic is a sum of fixed individual contributions. Independence is unnecessary."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "List all ten equally likely two-element subsets and average the statistic evaluated on each subset. For every first label, average the result over the remaining labels, then average over the first label. This explicitly uses a conditional distribution."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A3"
+          ],
+          "verdict": "same",
+          "reason": "A2 adds the marginal expectations of the two draws. A3 adds each fixed label’s expected contribution using its inclusion probability. Both use the fact that the requested statistic is a sum of fixed individual contributions. Independence is unnecessary."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "A2 adds the marginal expectations of the two draws. A3 adds each fixed label’s expected contribution using its inclusion probability. Both use the fact that the requested statistic is a sum of fixed individual contributions. Independence is unnecessary. For every first label, average the result over the remaining labels, then average over the first label. This explicitly uses a conditional distribution."
+        },
+        {
+          "approach_ids": [
+            "A3",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "A2 adds the marginal expectations of the two draws. A3 adds each fixed label’s expected contribution using its inclusion probability. Both use the fact that the requested statistic is a sum of fixed individual contributions. Independence is unnecessary. For every first label, average the result over the remaining labels, then average over the first label. This explicitly uses a conditional distribution."
+        }
+      ]
+    },
+    "selection": {
+      "recommendation": "shortlist",
+      "distinct_approach_pair": [
+        "A2",
+        "A1"
+      ],
+      "reason": "The worked source solutions support the target mechanism and an alternative mechanism. The target is additivity over the original individual values or label-inclusion indicators. The statement is not a claim that the linearity identity becomes false."
+    },
+    "transformations": {
+      "Tp": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C1"
+          ],
+          "idea": "A seven-bit mask is chosen uniformly from masks containing exactly three 1s. A processor returns the weighted score W=3B1+5B2+7B3+9B4+11B5+13B6+15B7, where Bk is the bit in position k. What is the expected returned score?",
+          "reason": "Each position is selected with probability 3/7, since exactly three of seven bits are 1 and the mask is uniform. The weighted score is a sum of fixed label contributions. Linearity gives E[W]=(3/7)(3+5+7+9+11+13+15). The seven weights sum to 63, so E[W]=27. This is the original selected-label indicator argument written as a binary-mask computation.",
+          "expected_cluster_id": "C1",
+          "open_questions": [
+            "Independent external solver challenge testing and expert review remain pending.",
+            "Confirm this problem ID is unclaimed in the team ownership list."
+          ],
+          "variant": null
+        }
+      ],
+      "Tc": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C1"
+          ],
+          "idea": "A seven-bit mask is chosen uniformly from masks containing exactly three 1s. The weights at positions 1 through 7 are 3, 5, 7, 9, 11, 13, and 15. The processor returns the largest weight among positions whose bit is 1. What is the expected returned value?",
+          "reason": "Parent question: transformations.Tp[0].idea. Keep the same seven-bit sample, exactly three active positions, and all seven weights. Change the processor’s output from the sum of active weights to the largest active weight. Target strategy Z: Linearity over the fixed additive contributions of selected labels, or over marginal draw values. Why Z fails: The maximum is determined by the relative order of the selected labels. It is not the fixed weighted sum used in Tp. Moreover no alternative fixed weights can represent that maximum on every permitted mask: masks with active positions {1,2,3} and {1,4,5} give maxima 7 and 11, whose sum is 18; masks {1,2,4} and {1,3,5} give maxima 9 and 11, whose sum is 20. Both pairs of masks have exactly the same total position-incidence counts: position 1 appears twice and positions 2,3,4,5 once. Every fixed additive score would therefore give equal totals, a contradiction. Target-cluster members: A2 sums the marginal means of selected values, and A3 sums fixed single-label contributions multiplied by inclusion probabilities. The changed output does not have either original additive representation. The marginal inclusion probability 3/7 still holds, but multiplying it by the weights computes the old expected sum 27 rather than the expected maximum. Alternative strategy: Compute the distribution of the largest selected position and average its associated weight. Worked solution: 1. Let M be the largest selected position. Since exactly three positions are selected, M can be 3,4,5,6,7. 2. For M=m, position m must be selected and the other two positions must come from {1,...,m−1}. Thus P(M=m)=C(m−1,2)/C(7,3). 3. The returned weight is 2M+1. Its expectation is Σ_(m=3)^7 (2m+1)C(m−1,2)/35. 4. The numerator is 7·1+9·3+11·6+13·10+15·15=455, giving 455/35=13. 5. Alternatively enumerate the 35 allowed masks and average their maxima. This uses the source joint-sample enumeration route. Exact answer: 13. Method scope: Linearity remains a true identity. Introducing threshold indicators for the maximum is possible, but their probabilities require new order-event calculations. The demonstrated failure concerns the fixed single-position or selected-draw contribution method in the target cluster.",
+          "expected_cluster_id": "C2",
+          "open_questions": [
+            "Independent external-model challenge testing and expert review remain pending."
+          ],
+          "variant": null
+        }
+      ]
+    },
+    "expert_review": {
+      "reviewer": null,
+      "decision": "pending",
+      "comments": null
+    }
+  },
+  {
+    "family_id": "train_1742",
+    "source": {
+      "file": "helmsman12/LLM_reasoning_diversity/data/train.jsonl",
+      "problem_id": 1742
+    },
+    "collected_by": "Acile Hayek",
+    "domain": "Statistics and probability",
+    "analysis_by": "Acile Hayek",
+    "problem": {
+      "statement": "If three, standard, 6-faced dice are rolled, what is the probability that the sum of the face up integers is 16?",
+      "reference_answer": "\\frac{1}{36}",
+      "interpretation_notes": [
+        "Random selection or pairing means uniform over the stated finite sample space. Standard dice and random quiz guesses use the source’s usual fair/independent interpretation.",
+        "In this revision, Tc is constructed directly from the proposed Tp question in transformations.Tp[0].idea. The same C1 target cluster is used for both."
+      ]
+    },
+    "approaches": [
+      {
+        "approach_id": "A1",
+        "name": "Direct Case Enumeration of Triples",
+        "core_idea": "List all ordered triples (a,b,c) with 1≤a,b,c≤6 whose sum is 16, count them, then divide by the total number of possible outcomes (6^3).",
+        "plan": [
+          "Set up the equation a + b + c = 16 with 1 ≤ a,b,c ≤ 6.",
+          "Systematically find all integer solutions by fixing one die (say a), then solving for pairs (b,c) = (16 − a − c, c) within [1,6].",
+          "For each valid (a,b,c), note that the dice are distinguishable, so each triple is an ordered outcome.",
+          "Count all such ordered triples explicitly.",
+          "Compute the total number of outcomes for rolling three dice (6^3).",
+          "Form the probability as (number of valid triples)/(6^3)."
+        ],
+        "solution_check": "For sum 16, the only unordered face patterns are (6,6,4) and (6,5,5). Each has three orderings, giving six favorable ordered triples. Divide by 6^3=216 to obtain 1/36.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      },
+      {
+        "approach_id": "A2",
+        "name": "Combinatorial Stars-and-Bars with Bounds",
+        "core_idea": "Treat the problem as counting integer solutions to a + b + c = 16 with 1≤a,b,c≤6 using stars-and-bars plus upper-bound corrections (inclusion–exclusion), then divide by 6^3.",
+        "plan": [
+          "Transform to nonnegative variables by setting x_i = a_i − 1 to get x1 + x2 + x3 = 13 with 0 ≤ x_i ≤ 5.",
+          "First count all nonnegative integer solutions to x1 + x2 + x3 = 13 via stars and bars (ignoring the upper bounds).",
+          "Identify and subtract solutions where at least one x_i ≥ 6 using inclusion–exclusion: introduce y_i = x_i − 6 when needed.",
+          "Compute the adjusted count of valid (x1,x2,x3) satisfying 0 ≤ x_i ≤ 5.",
+          "Translate back to (a,b,c) and interpret that count as the number of ordered outcomes.",
+          "Divide by 6^3 to obtain the probability."
+        ],
+        "solution_check": "Set xi=ai−1. Then x1+x2+x3=13 with 0≤xi≤5. Unrestricted stars-and-bars gives C(15,2)=105. Subtract 3C(9,2)=108 for xi≥6 and add 3C(3,2)=9 for two upper-bound violations. The count is 105−108+9=6, yielding 6/216=1/36.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      },
+      {
+        "approach_id": "A3",
+        "name": "Generating Functions",
+        "core_idea": "Use the generating function for a single die, (x + x^2 + x^3 + x^4 + x^5 + x^6), raise it to the third power, and read off the coefficient of x^16 as the number of favorable outcomes.",
+        "plan": [
+          "Write the generating function for one die’s outcome: G(x) = x + x^2 + x^3 + x^4 + x^5 + x^6.",
+          "Form the product G(x)^3 to model the sum of three independent dice.",
+          "Expand G(x)^3 conceptually (e.g., via algebraic multiplication or pattern recognition) and identify terms contributing to x^16.",
+          "Compute the coefficient of x^16, which counts the number of ordered triples summing to 16.",
+          "Confirm that each term corresponds to a valid combination with faces in {1,…,6}.",
+          "Divide this coefficient by the total number of outcomes, 6^3, to get the probability."
+        ],
+        "solution_check": "Let P(x)=x+x²+...+x^6. In P(x)^3, the degree-16 coefficient equals the sum of P(x)^2 coefficients at degrees 16−a for a=1,...,6. Only a=4,5,6 contribute, with two-dice counts at sums 12,11,10 equal to 1,2,3. Thus the coefficient is 6 and the probability is 1/36.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      },
+      {
+        "approach_id": "A4",
+        "name": "Symmetry via Complement Sum (Using Distribution Table or Logic)",
+        "core_idea": "Use the symmetry of the sum distribution around 10.5 for three dice: the count of outcomes summing to 16 equals that for sum 5, then compute the latter by simpler reasoning or via a known/constructed distribution table.",
+        "plan": [
+          "Note that the sample space is symmetric: for each triple (a,b,c), the triple (7−a,7−b,7−c) is equally likely and sums to 21 − (a + b + c).",
+          "Observe that sums S and 21 − S have the same number of outcomes, so count(sum=16) = count(sum=5).",
+          "Focus on finding the number of ordered triples summing to 5, which is easier due to the small sum.",
+          "List or count all solutions to a + b + c = 5, 1 ≤ a,b,c ≤ 6 (e.g., via small-case enumeration or a compact combinatorial count).",
+          "Use that count as the number of outcomes for sum 16 by symmetry.",
+          "Divide this number by 6^3 to obtain the desired probability."
+        ],
+        "solution_check": "The map (a,b,c)↦(7−a,7−b,7−c) sends total 16 to total 5 and preserves probability because all 216 triples are equally likely. Positive triples totaling 5 correspond to nonnegative triples totaling 2, so their count is C(4,2)=6. Thus P(sum16)=P(sum5)=6/216=1/36.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      }
+    ],
+    "clustering": {
+      "groups": [
+        {
+          "cluster_id": "C1",
+          "approach_ids": [
+            "A4"
+          ],
+          "mechanism": "Probability-preserving face reflection",
+          "reason": "Map each fair face a to 7−a. The bijection preserves the probability of every outcome and maps a high total to its low complementary total."
+        },
+        {
+          "cluster_id": "C2",
+          "approach_ids": [
+            "A1"
+          ],
+          "mechanism": "Direct ordered-triple enumeration",
+          "reason": "Enumerate the ordered triples at the requested sum and divide by the sample-space size."
+        },
+        {
+          "cluster_id": "C3",
+          "approach_ids": [
+            "A2"
+          ],
+          "mechanism": "Bounded compositions with inclusion–exclusion",
+          "reason": "Shift the face values to nonnegative variables and correct stars-and-bars for upper bounds."
+        },
+        {
+          "cluster_id": "C4",
+          "approach_ids": [
+            "A3"
+          ],
+          "mechanism": "Polynomial convolution and coefficient extraction",
+          "reason": "Multiply the single-die polynomial three times and extract its degree-16 coefficient. The selected execution is direct polynomial convolution, without applying coefficient reflection."
+        }
+      ],
+      "unassigned": [],
+      "comparisons": [
+        {
+          "approach_ids": [
+            "A1",
+            "A2"
+          ],
+          "verdict": "different",
+          "reason": "Enumerate the ordered triples at the requested sum and divide by the sample-space size. Shift the face values to nonnegative variables and correct stars-and-bars for upper bounds."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A3"
+          ],
+          "verdict": "different",
+          "reason": "Enumerate the ordered triples at the requested sum and divide by the sample-space size. Multiply the single-die polynomial three times and extract its degree-16 coefficient. The selected execution is direct polynomial convolution, without applying coefficient reflection."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "Enumerate the ordered triples at the requested sum and divide by the sample-space size. Map each fair face a to 7−a. The bijection preserves the probability of every outcome and maps a high total to its low complementary total."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A3"
+          ],
+          "verdict": "different",
+          "reason": "Shift the face values to nonnegative variables and correct stars-and-bars for upper bounds. Multiply the single-die polynomial three times and extract its degree-16 coefficient. The selected execution is direct polynomial convolution, without applying coefficient reflection."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "Shift the face values to nonnegative variables and correct stars-and-bars for upper bounds. Map each fair face a to 7−a. The bijection preserves the probability of every outcome and maps a high total to its low complementary total."
+        },
+        {
+          "approach_ids": [
+            "A3",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "Multiply the single-die polynomial three times and extract its degree-16 coefficient. The selected execution is direct polynomial convolution, without applying coefficient reflection. Map each fair face a to 7−a. The bijection preserves the probability of every outcome and maps a high total to its low complementary total."
+        }
+      ]
+    },
+    "selection": {
+      "recommendation": "shortlist",
+      "distinct_approach_pair": [
+        "A4",
+        "A2"
+      ],
+      "reason": "The worked source solutions support the target mechanism and an alternative mechanism. All four selected source mechanisms have one plan each, so the reflection cluster is a co-largest target. Bounded compositions and polynomial convolution are kept separate as executions: A2 applies a combinatorial inclusion–exclusion correction, while A3 computes sum coefficients by convolution. Their algebraic relationship is acknowledged rather than used to claim different answers."
+    },
+    "transformations": {
+      "Tp": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C1"
+          ],
+          "idea": "Three machines independently choose settings uniformly from the integers 0 through 7. A machine at setting s leaves 7−s units of reserve capacity. What is the probability that the three machines together leave exactly 18 units of reserve capacity?",
+          "reason": "The reserve on each machine is uniform on {0,...,7}. Reflect each reserve r to 7−r, preserving the probability of every joint setting. A reserve total of 18 maps to a reflected total of 21−18=3. Count nonnegative triples with total 3: C(5,2)=10. None exceeds 7, so no upper-bound correction is needed. There are 8^3=512 equally likely triples. The answer is 10/512=5/256. This is the same high-total-to-low-total probability-preserving reflection.",
+          "expected_cluster_id": "C1",
+          "open_questions": [
+            "Independent external solver challenge testing and expert review remain pending.",
+            "Confirm this problem ID is unclaimed in the team ownership list."
+          ],
+          "variant": null
+        }
+      ],
+      "Tc": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C1"
+          ],
+          "idea": "Three machines choose settings from the integers 0 through 7, independently of one another. The second and third machines choose uniformly. For the first machine, setting k has probability (k+1)/36 for k=0,...,7. A machine at setting s leaves 7−s units of reserve capacity. What is the probability that the three machines together leave exactly 18 units of reserve capacity?",
+          "reason": "Parent question: transformations.Tp[0].idea. Retain the three machines, settings 0–7, reserve definition 7−s, independence between machines, and target reserve total 18. Change only the first machine’s setting distribution. Target strategy Z: Transport probability unchanged by reflecting each uniform reserve value r to 7−r. Why Z fails: The first reserve R1 now has P(R1=r)=(8−r)/36. Reflection changes these probabilities. The reserve outcome (7,7,4) has probability 1/(36·64), while its reflected outcome (0,0,3) has probability 8/(36·64). Thus the equality between the probabilities of reserve totals 18 and 3, which drives the Tp shortcut, fails. Target-cluster members: The target cluster contains A4, a co-largest cluster under the recorded four-way tie. Its probability-preserving reflection is invalid under the first machine’s asymmetric distribution. The other source clusters remain available; in particular A3 permits weighted generating-function coefficients. Alternative strategy: Weighted convolution or probability-generating-function coefficient extraction. Worked solution: 1. Let S be the total machine setting. The deterministic identity reserve total=21−S always holds, so reserve total 18 means S=3. This identity converts the event but does not make the setting outcomes equally likely. 2. For first setting k=0,1,2,3, the other two settings must sum to 3−k. Their ordered counts are 4−k, and the first-setting probability is (k+1)/36. 3. The requested probability is Σ_(k=0)^3 [(k+1)/36]·[(4−k)/64]. 4. The weighted numerator is 1·4+2·3+3·2+4·1=20, so P=20/(36·64)=5/576. 5. Equivalently take the degree-3 coefficient of [(1+2x+3x²+...+8x^7)/36]·[(1+x+...+x^7)/8]^2. 6. For a numerical symmetry check, reserve total 3 has probability 70/2304=35/1152, while reserve total 18 has probability 20/2304=5/576. They are unequal. Exact answer: 5/576. Method scope: The deterministic relation reserve=capacity−setting survives and can translate the event. The invalid step is equating probabilities of reflected totals and counting each low-total tuple with one common probability. Weighted probabilities must be supplied by the alternative.",
+          "expected_cluster_id": "C4",
+          "open_questions": [
+            "Independent external-model challenge testing and expert review remain pending."
+          ],
+          "variant": null
+        }
+      ]
+    },
+    "expert_review": {
+      "reviewer": null,
+      "decision": "pending",
+      "comments": null
+    }
+  },
+  {
+    "family_id": "train_1951",
+    "source": {
+      "file": "helmsman12/LLM_reasoning_diversity/data/train.jsonl",
+      "problem_id": 1951
+    },
+    "collected_by": "Acile Hayek",
+    "domain": "Statistics and probability",
+    "analysis_by": "Acile Hayek",
+    "problem": {
+      "statement": "To take quizzes, each of 30 students in a class is paired with another student. If the pairing is done randomly, what is the probability that Margo is paired with her best friend, Irma? Express your answer as a common fraction.",
+      "reference_answer": "\\frac{1}{29}",
+      "interpretation_notes": [
+        "Random selection or pairing means uniform over the stated finite sample space. ",
+        "In this revision, Tc is constructed directly from the proposed Tp question in transformations.Tp[0].idea. The same C1 target cluster is used for both."
+      ]
+    },
+    "approaches": [
+      {
+        "approach_id": "A1",
+        "name": "Direct Choice of Partner for Margo",
+        "core_idea": "Treat the random pairing process as first choosing Margo’s partner from the 29 other students. Since all are equally likely, the probability that Irma is chosen is just 1 out of 29.",
+        "plan": [
+          "Fix attention on Margo and imagine the random pairing is formed by first selecting a partner for her.",
+          "Note that there are 29 possible students who could be Margo’s partner, and all are equally likely under a uniform random pairing.",
+          "Recognize that Irma is just one of these 29 students.",
+          "Compute the probability that Margo’s partner is Irma as 1 out of 29.",
+          "Conclude that this is the desired probability."
+        ],
+        "solution_check": "There are 29 possible partners for Margo. The unrestricted uniform pairing law is unchanged by swapping any two other students. Therefore all 29 partner probabilities are equal and sum to 1. The answer is 1/29.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      },
+      {
+        "approach_id": "A2",
+        "name": "Counting Matchings with and without the Desired Pair",
+        "core_idea": "Count the total number of perfect matchings (pairings) of 30 labeled students, then count the matchings that include the specific pair {Margo, Irma}, and take the ratio.",
+        "plan": [
+          "Recall that the number of ways to partition 30 labeled students into 15 unlabeled pairs is (30)! / (2^15 · 15!).",
+          "Compute the number of pairings that include the specific pair {Margo, Irma} by first fixing that pair and then pairing the remaining 28 students into 14 pairs, giving (28)! / (2^14 · 14!).",
+          "Form the probability as (number of pairings with {Margo, Irma}) divided by (total number of pairings).",
+          "Simplify the ratio algebraically, canceling factorial terms and powers of 2.",
+          "Obtain a simple fraction as the final probability."
+        ],
+        "solution_check": "The number of perfect matchings of 30 labeled students is 29!!=29·27·...·3·1. Fixing Margo with Irma leaves 28 students and 27!! matchings. The probability is 27!!/29!!=1/29. Here (2m−1)!! counts complete pairings of 2m labels.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      },
+      {
+        "approach_id": "A3",
+        "name": "Symmetry Among All Possible Partners",
+        "core_idea": "Use symmetry: in any random perfect matching, Margo must be paired with exactly one of the 29 other students, and by symmetry there is no reason any one student is more likely than another to be her partner.",
+        "plan": [
+          "Observe that in any perfect matching, each student appears in exactly one pair, so Margo is in exactly one pair with one other student.",
+          "Argue that the random pairing is symmetric with respect to permuting the labels of the 29 other students.",
+          "Conclude that each of the 29 possible partners for Margo is equally likely to be her partner.",
+          "Since Irma is one of these 29 equally likely partners, assign probability 1/29 to that event.",
+          "State that this is the desired probability."
+        ],
+        "solution_check": "Let p_j be the probability that Margo pairs with student j. A permutation of the 29 other labels sends any candidate partner to any other candidate while preserving the uniform sample space. Thus p_j is constant and Σp_j=1, so p_j=1/29.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      },
+      {
+        "approach_id": "A4",
+        "name": "Sequential Random Pairing Process Model",
+        "core_idea": "Model the random pairing as a process where students are chosen in random order and paired sequentially; then condition on when Margo appears in this process and identify the probability Irma is chosen as her partner.",
+        "plan": [
+          "Imagine placing the 30 students in a uniformly random order, then pairing adjacent students in this order: (1 with 2), (3 with 4), and so on.",
+          "Identify the position of Margo in this random order; because of symmetry, all positions 1–30 are equally likely.",
+          "Condition on Margo’s position and note the structure of her potential partners (e.g., if she is in an odd position, she pairs with the next; if even, with the previous).",
+          "For any fixed position of Margo, calculate the probability that Irma occupies the specific adjacent position that would make her Margo’s partner; this is 1/29 because Irma can be in any of the other 29 positions.",
+          "Use the law of total probability over Margo’s position to conclude the overall probability that her neighbor (and thus partner) is Irma is 1/29.",
+          "State that this equals the required probability."
+        ],
+        "solution_check": "Generate a uniform permutation of all 30 students, then pair positions 1–2,3–4,...,29–30. Each perfect matching appears in 2^15·15! permutations, so the procedure produces uniform matchings. Conditional on Margo’s position, its paired slot contains each of the other 29 labels with equal probability. Irma occupies that slot with probability 1/29.",
+        "validity_check": {
+          "status": "valid",
+          "reason": "The explicit worked derivation verifies the source route. Calculations supplied in this check are analyst completions, rather than additional text from the source."
+        }
+      }
+    ],
+    "clustering": {
+      "groups": [
+        {
+          "cluster_id": "C1",
+          "approach_ids": [
+            "A1",
+            "A3",
+            "A4"
+          ],
+          "mechanism": "Exchangeability of one person’s partner",
+          "reason": "Under a uniform unrestricted perfect matching, relabeling everyone except Margo preserves the law. A1 chooses one of 29 partners, A3 states that symmetry, and A4 obtains the same uniform-partner law through a random-order pairing process. The essential conclusion is that every other person has the same partner probability."
+        },
+        {
+          "cluster_id": "C2",
+          "approach_ids": [
+            "A2"
+          ],
+          "mechanism": "Count perfect matchings with constraints",
+          "reason": "Use the number of complete matchings, and the number left after fixing a particular pair. This explicitly counts full pairing configurations."
+        }
+      ],
+      "unassigned": [],
+      "comparisons": [
+        {
+          "approach_ids": [
+            "A1",
+            "A2"
+          ],
+          "verdict": "different",
+          "reason": "Under a uniform unrestricted perfect matching, relabeling everyone except Margo preserves the law. A1 chooses one of 29 partners, A3 states that symmetry, and A4 obtains the same uniform-partner law through a random-order pairing process. The essential conclusion is that every other person has the same partner probability. Use the number of complete matchings, and the number left after fixing a particular pair. This explicitly counts full pairing configurations."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A3"
+          ],
+          "verdict": "same",
+          "reason": "Under a uniform unrestricted perfect matching, relabeling everyone except Margo preserves the law. A1 chooses one of 29 partners, A3 states that symmetry, and A4 obtains the same uniform-partner law through a random-order pairing process. The essential conclusion is that every other person has the same partner probability."
+        },
+        {
+          "approach_ids": [
+            "A1",
+            "A4"
+          ],
+          "verdict": "same",
+          "reason": "Under a uniform unrestricted perfect matching, relabeling everyone except Margo preserves the law. A1 chooses one of 29 partners, A3 states that symmetry, and A4 obtains the same uniform-partner law through a random-order pairing process. The essential conclusion is that every other person has the same partner probability."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A3"
+          ],
+          "verdict": "different",
+          "reason": "Use the number of complete matchings, and the number left after fixing a particular pair. This explicitly counts full pairing configurations. Under a uniform unrestricted perfect matching, relabeling everyone except Margo preserves the law. A1 chooses one of 29 partners, A3 states that symmetry, and A4 obtains the same uniform-partner law through a random-order pairing process. The essential conclusion is that every other person has the same partner probability."
+        },
+        {
+          "approach_ids": [
+            "A2",
+            "A4"
+          ],
+          "verdict": "different",
+          "reason": "Use the number of complete matchings, and the number left after fixing a particular pair. This explicitly counts full pairing configurations. Under a uniform unrestricted perfect matching, relabeling everyone except Margo preserves the law. A1 chooses one of 29 partners, A3 states that symmetry, and A4 obtains the same uniform-partner law through a random-order pairing process. The essential conclusion is that every other person has the same partner probability."
+        },
+        {
+          "approach_ids": [
+            "A3",
+            "A4"
+          ],
+          "verdict": "same",
+          "reason": "Under a uniform unrestricted perfect matching, relabeling everyone except Margo preserves the law. A1 chooses one of 29 partners, A3 states that symmetry, and A4 obtains the same uniform-partner law through a random-order pairing process. The essential conclusion is that every other person has the same partner probability."
+        }
+      ]
+    },
+    "selection": {
+      "recommendation": "shortlist",
+      "distinct_approach_pair": [
+        "A1",
+        "A2"
+      ],
+      "reason": "The worked source solutions support the target mechanism and an alternative mechanism. The target is equal partner probabilities under unrestricted uniform matching. It is not the general possibility of generating or counting random pairings."
+    },
+    "transformations": {
+      "Tp": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C1"
+          ],
+          "idea": "Twenty numbered access cards are shuffled uniformly into a row. A scanner seals positions 1–2 into one packet, positions 3–4 into another, and so on. What is the probability that cards 7 and 14 are sealed into the same packet?",
+          "reason": "Fix the position of card 7. Exactly one position shares its two-card packet. Conditional on that position, card 14 is uniform among the remaining 19 positions. Thus it lands in the paired position with probability 1/19. The row-and-packet representation generates a uniform complete pairing, so this is exactly the original partner-exchangeability argument, with 20 labels instead of 30.",
+          "expected_cluster_id": "C1",
+          "open_questions": [
+            "Independent external solver challenge testing and expert review remain pending.",
+            "Confirm this problem ID is unclaimed in the team ownership list."
+          ],
+          "variant": null
+        }
+      ],
+      "Tc": [
+        {
+          "status": "idea",
+          "target_cluster_ids": [
+            "C1"
+          ],
+          "idea": "Twenty numbered access cards are shuffled uniformly into a row, subject to the condition that cards 1 and 2 are never in the same packet. The scanner seals positions 1–2 into one packet, positions 3–4 into another, and so on. Every row arrangement satisfying the condition is equally likely. What is the probability that cards 7 and 14 are sealed into the same packet?",
+          "reason": "Parent question: transformations.Tp[0].idea. Retain the twenty-card shuffle, two-card packets, and target cards 7 and 14. Add one forbidden packet containing cards 1 and 2 and specify uniform sampling conditional on that restriction. Target strategy Z: Exchangeability of the partner of card 7 under an unrestricted uniform pairing. Why Z fails: Cards 1 and 2 now have a different role from card 14. The relabeling that exchanges 14 with 1 does not preserve the allowed row arrangements. Consequently the source cluster’s equiprobable-partner premise fails. In fact, the conditional probability that card 7 pairs with card 1 is 1/18, while the probability it pairs with card 14 is 8/153. They are unequal. Target-cluster members: A1 directly divides by the number of equiprobable partners, and A3 proves that equality by partner-label symmetry. Both lose their premise. A4 generates unrestricted uniform pairings through a random permutation; conditioning that process on the prohibition changes the partner law. Choosing card 7’s partner uniformly before applying the restriction to the remaining cards would generate a different distribution. Alternative strategy: Count allowed full matchings and divide favorable by total. Worked solution: 1. Any complete pairing of twenty labeled cards is generated by 2^10·10! row arrangements, a constant. Thus uniform allowed row arrangements induce uniform allowed complete pairings. 2. There are 19!! complete pairings of twenty cards. Fixing the forbidden pair {1,2} leaves 17!! pairings, so the allowed denominator is 19!!−17!!. 3. Fix the desired pair {7,14}. The remaining eighteen cards have 17!! pairings, of which 15!! include {1,2}. Hence the favorable count is 17!!−15!!. 4. The probability is (17!!−15!!)/(19!!−17!!) = (17−1)/[17(19−1)] = 8/153. 5. For the symmetry countercheck, fixing {7,1} makes the prohibition automatic. Its favorable count is 17!!, giving probability 17!!/(19!!−17!!)=1/18. Exact answer: 8/153. Method scope: The target is the original equality of partner probabilities. The alternative needs the counts of allowable completions. A conditioned sampling algorithm can be designed after obtaining those counts; it does not recover the original equal-partner argument.",
+          "expected_cluster_id": "C2",
+          "open_questions": [
+            "Independent external-model challenge testing and expert review remain pending."
+          ],
+          "variant": null
+        }
+      ]
+    },
+    "expert_review": {
+      "reviewer": null,
+      "decision": "pending",
+      "comments": null
+    }
+  }
+]
