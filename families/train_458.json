@@ -1,0 +1,173 @@
+{
+  "family_id": "train_0458",
+  "source": {
+    "file": "helmsman12/LLM_reasoning_diversity/data/train.jsonl",
+    "problem_id": 458
+  },
+  "collected_by":"fatima abdallah",
+  "domain": "geometry",
+  "analysis_by": "ChatGPT",
+  "problem": {
+    "statement": "In $\\triangle ABC$ shown in the figure, $AB=7$, $BC=8$, $CA=9$, and $\\overline{AH}$ is an altitude. Points $D$ and $E$ lie on sides $\\overline{AC}$ and $\\overline{AB}$, respectively, so that $\\overline{BD}$ and $\\overline{CE}$ are angle bisectors, intersecting $\\overline{AH}$ at $Q$ and $P$, respectively. What is $PQ$?",
+    "reference_answer": "\\frac{8}{15}\\sqrt{5}",
+    "interpretation_notes": [
+      "Heron gives area 12sqrt(5), AH=h=3sqrt(5), BH=2, CH=6.",
+      "Original judge reports four mechanisms. Under the strict same-theorem criterion, global and local angle-bisector ratio methods are grouped together."
+    ]
+  },
+  "approaches": [
+    {
+      "approach_id": "A1",
+      "name": "Coordinate geometry with angle-bisector ratios",
+      "core_idea": "Global angle bisector ratios and Cartesian intersections",
+      "plan": [
+        "Set B=(0,0), C=(8,0), A=(2,h).",
+        "Angle bisector theorem gives D=(24/5,8h/15), E=(16/17,8h/17).",
+        "Intersect BD and CE with x=2: QH=2h/9, PH=2h/5."
+      ],
+      "solution_check": "PQ=(2/5-2/9)h=8sqrt(5)/15 (after repair where needed).",
+      "validity_check": {
+        "status": "valid",
+        "reason": "Correct coordinate intersection method."
+      }
+    },
+    {
+      "approach_id": "A2",
+      "name": "Vector barycentric/ratio approach along the altitude",
+      "core_idea": "Global angle bisector ratios and barycentric intersections",
+      "plan": [
+        "Write H=3B/4+C/4 and X=tA+(1-t)H.",
+        "For Q impose A:C coefficient ratio 8:7; for P impose A:B ratio 8:9.",
+        "Solve t_Q=2/9, t_P=2/5."
+      ],
+      "solution_check": "PQ=(2/5-2/9)h=8sqrt(5)/15 (after repair where needed).",
+      "validity_check": {
+        "status": "valid",
+        "reason": "Correct barycentric reformulation of A1."
+      }
+    },
+    {
+      "approach_id": "A3",
+      "name": "Pure synthetic geometry with similar triangles and Ceva",
+      "core_idea": "Local angle bisector ratios in right triangles",
+      "plan": [
+        "Repair: apply angle bisector theorem directly in ABH and ACH.",
+        "AQ/QH=7/2 and AP/PH=9/6.",
+        "Thus QH=2h/9 and PH=2h/5; subtract."
+      ],
+      "solution_check": "PQ=(2/5-2/9)h=8sqrt(5)/15 (after repair where needed).",
+      "validity_check": {
+        "status": "requires_repair",
+        "reason": "Original Ceva/Menelaus steps are underspecified; local angle bisector theorem provides a valid repair."
+      }
+    },
+    {
+      "approach_id": "A4",
+      "name": "Mass points / weighted barycentric argument along AH",
+      "core_idea": "Weighted section ratios",
+      "plan": [
+        "Global masses A=8,B=9,C=7 encode the two bisectors but projection alone does not determine P and Q.",
+        "Repair with separate local masses A=2,H=7 for Q and A=6,H=9 for P.",
+        "Balance gives QH=2h/9 and PH=2h/5."
+      ],
+      "solution_check": "PQ=(2/5-2/9)h=8sqrt(5)/15 (after repair where needed).",
+      "validity_check": {
+        "status": "requires_repair",
+        "reason": "Original projection argument is unjustified; separate local mass systems repair it."
+      }
+    }
+  ],
+  "clustering": {
+    "groups": [
+      {
+        "cluster_id": "C1",
+        "approach_ids": [
+          "A1",
+          "A2",
+          "A3",
+          "A4"
+        ],
+        "mechanism": "Angle bisector theorem and affine section ratios",
+        "reason": "Global intersection and local ratio strategies differ procedurally but share the same core theorem; A3 and A4 included after repair."
+      }
+    ],
+    "unassigned": [],
+    "comparisons": [
+      {
+        "approach_ids": [
+          "A1",
+          "A2"
+        ],
+        "verdict": "same",
+        "reason": "Cartesian versus barycentric representation."
+      },
+      {
+        "approach_ids": [
+          "A1",
+          "A3"
+        ],
+        "verdict": "same",
+        "reason": "Same angle bisector ratio mechanism under strict criterion; local versus global implementation or weighted representation differs procedurally. Repairs are required for A3/A4 where applicable."
+      },
+      {
+        "approach_ids": [
+          "A1",
+          "A4"
+        ],
+        "verdict": "same",
+        "reason": "Same angle bisector ratio mechanism under strict criterion; local versus global implementation or weighted representation differs procedurally. Repairs are required for A3/A4 where applicable."
+      },
+      {
+        "approach_ids": [
+          "A2",
+          "A3"
+        ],
+        "verdict": "same",
+        "reason": "Same angle bisector ratio mechanism under strict criterion; local versus global implementation or weighted representation differs procedurally. Repairs are required for A3/A4 where applicable."
+      },
+      {
+        "approach_ids": [
+          "A2",
+          "A4"
+        ],
+        "verdict": "same",
+        "reason": "Same angle bisector ratio mechanism under strict criterion; local versus global implementation or weighted representation differs procedurally. Repairs are required for A3/A4 where applicable."
+      },
+      {
+        "approach_ids": [
+          "A3",
+          "A4"
+        ],
+        "verdict": "same",
+        "reason": "Same angle bisector ratio mechanism under strict criterion; local versus global implementation or weighted representation differs procedurally. Repairs are required for A3/A4 where applicable."
+      }
+    ]
+  },
+  "selection": {
+    "recommendation": "skip",
+    "distinct_approach_pair": null,
+    "reason": "Borderline A1/A3 procedural distinction, but no strictly independent mechanism. A3 and A4 require repair."
+  },
+  "transformations": {
+    "Tp": [
+      {
+        "description": "Replace BD and CE with medians, keeping triangle and altitude.",
+        "preserved": "Triangle, altitude and cevian intersection objective.",
+        "changed": "Angle bisectors replaced by medians; structural variant, not equivalent.",
+        "solution_check": "D=(5,h/2), E=(1,h/2); QH=h/5, PH=3h/7; PQ=24sqrt(5)/35."
+      }
+    ],
+    "Tc": [
+      {
+        "approach_id": "A3",
+        "description": "Direct local angle bisector theorem in ABH and ACH.",
+        "reason": "Medians do not generally bisect angles; original local ratios fail. Global section-and-intersection strategy of A1/A2 remains applicable with midpoint ratios."
+      }
+    ]
+  },
+  "expert_review": {
+    "reviewer": null,
+    "decision": "pending",
+    "comments": null
+  }
+}
