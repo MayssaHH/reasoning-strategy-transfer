@@ -1,0 +1,193 @@
+{
+  "family_id": "train_0315",
+  "source": {
+    "file": "helmsman12/LLM_reasoning_diversity/data/train.jsonl",
+    "problem_id": 315
+  },
+  "collected_by": "fatima abdallah",
+  "domain": "algebra",
+  "analysis_by": "ChatGPT",
+  "problem": {
+    "statement": "The vertex of the parabola $y = x^2 - 8x + c$ will be a point on the $x$-axis if the value of $c$ is:",
+    "reference_answer": "16",
+    "interpretation_notes": [
+      "The vertex is the unique global minimum because the leading coefficient is positive.",
+      "Original judge reports four mechanisms; this analysis groups the quadratic algebraic identities together. The calculus distinction is procedural and borderline under a strict simplicity rule."
+    ]
+  },
+  "approaches": [
+    {
+      "approach_id": "A1",
+      "name": "Use vertex formula and y=0 condition",
+      "core_idea": "Direct algebraic vertex computation.",
+      "plan": [
+        "Use x_v=-b/(2a)=4.",
+        "Evaluate y(4)=c-16.",
+        "Set y(4)=0, obtaining c=16."
+      ],
+      "solution_check": "c=16.",
+      "validity_check": {
+        "status": "valid",
+        "reason": "Complete and correct."
+      }
+    },
+    {
+      "approach_id": "A2",
+      "name": "Complete the square and read vertex",
+      "core_idea": "Quadratic vertex form.",
+      "plan": [
+        "Rewrite y=(x-4)^2+c-16.",
+        "Read vertex (4,c-16).",
+        "Set c-16=0."
+      ],
+      "solution_check": "c=16.",
+      "validity_check": {
+        "status": "valid",
+        "reason": "Complete and correct."
+      }
+    },
+    {
+      "approach_id": "A3",
+      "name": "Use discriminant and tangency to x-axis",
+      "core_idea": "Repeated-root condition.",
+      "plan": [
+        "A vertex on the x-axis means a double root.",
+        "Set discriminant 64-4c=0.",
+        "Obtain c=16."
+      ],
+      "solution_check": "c=16.",
+      "validity_check": {
+        "status": "valid",
+        "reason": "Complete and correct."
+      }
+    },
+    {
+      "approach_id": "A4",
+      "name": "Use axis of symmetry and function minimum",
+      "core_idea": "Differential optimization.",
+      "plan": [
+        "Differentiate: y′=2x-8.",
+        "Set y′=0, obtaining x=4; y″=2>0 ensures a minimum.",
+        "Set y(4)=c-16=0, obtaining c=16."
+      ],
+      "solution_check": "c=16.",
+      "validity_check": {
+        "status": "valid",
+        "reason": "Complete and correct."
+      }
+    }
+  ],
+  "clustering": {
+    "groups": [
+      {
+        "cluster_id": "C1",
+        "approach_ids": [
+          "A1",
+          "A2",
+          "A3"
+        ],
+        "mechanism": "Quadratic algebraic vertex and repeated-root identities.",
+        "reason": "Completing the square gives the vertex formula and vertex height -Delta/(4a); zero discriminant is equivalent to zero vertex height."
+      },
+      {
+        "cluster_id": "C2",
+        "approach_ids": [
+          "A4"
+        ],
+        "mechanism": "Differential optimization.",
+        "reason": "Uses differentiation and a minimum test rather than quadratic-specific identities."
+      }
+    ],
+    "unassigned": [],
+    "comparisons": [
+      {
+        "approach_ids": [
+          "A1",
+          "A2"
+        ],
+        "verdict": "same",
+        "reason": "Vertex formula follows directly from completing the square."
+      },
+      {
+        "approach_ids": [
+          "A1",
+          "A3"
+        ],
+        "verdict": "same",
+        "reason": "Zero vertex height is equivalent to zero discriminant."
+      },
+      {
+        "approach_ids": [
+          "A1",
+          "A4"
+        ],
+        "verdict": "different",
+        "reason": "Quadratic-specific algebraic identity versus differentiation and stationary-point optimization; distinction is procedural."
+      },
+      {
+        "approach_ids": [
+          "A2",
+          "A3"
+        ],
+        "verdict": "same",
+        "reason": "The constant after completing the square is -Delta/(4a)."
+      },
+      {
+        "approach_ids": [
+          "A2",
+          "A4"
+        ],
+        "verdict": "different",
+        "reason": "Quadratic-specific algebraic identity versus differentiation and stationary-point optimization; distinction is procedural."
+      },
+      {
+        "approach_ids": [
+          "A3",
+          "A4"
+        ],
+        "verdict": "different",
+        "reason": "Quadratic-specific algebraic identity versus differentiation and stationary-point optimization; distinction is procedural."
+      }
+    ]
+  },
+  "selection": {
+    "recommendation": "shortlist",
+    "distinct_approach_pair": [
+      "A2",
+      "A4"
+    ],
+    "reason": "Lower-priority borderline candidate: completing the square versus differential optimization. Both yield the same minimum; the distinction is procedural, and the elementary problem may be excluded by a strict simplicity rule."
+  },
+  "transformations": {
+    "Tp": [
+      {
+        "description": "Replace the quadratic by y=x^4-8x+c and require its global minimum to lie on the x-axis.",
+        "preserved": "Vertical shift parameter and zero-minimum objective.",
+        "changed": "Polynomial degree and quadratic structure; structural generalization, not exact equivalence.",
+        "solution_check": "A4: derivative 4x^3-8 vanishes uniquely at t=cuberoot(2), changing from negative to positive. Since t^4=2t, the minimum is c-6t; hence c=6*cuberoot(2)."
+      }
+    ],
+    "Tc": [
+      {
+        "approach_id": "A1",
+        "description": "Use the quadratic vertex formula.",
+        "reason": "The formula -b/(2a) does not locate the minimum of this quartic."
+      },
+      {
+        "approach_id": "A2",
+        "description": "Complete the quadratic square and read its vertex.",
+        "reason": "The original quadratic square completion does not apply to the quartic; a new algebraic argument would be required."
+      },
+      {
+        "approach_id": "A3",
+        "description": "Set the quadratic discriminant to zero.",
+        "reason": "The quadratic discriminant formula is inapplicable to degree four; a generalized repeated-root method may still work, but is not the original solution."
+      }
+    ]
+  },
+  "expert_review": {
+    "reviewer": null,
+    "decision": "pending",
+    "comments": null
+  }
+}

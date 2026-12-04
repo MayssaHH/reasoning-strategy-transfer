@@ -1,0 +1,194 @@
+{
+  "family_id": "train_0305",
+  "source": {
+    "file": "helmsman12/LLM_reasoning_diversity/data/train.jsonl",
+    "problem_id": 305
+  },
+  "collected_by": "fatima abdallah",
+  "domain": "geometry",
+  "analysis_by": "ChatGPT",
+  "problem": {
+    "statement": "Rectangle $ABCD$ has $AB=8$ and $BC=6$. Point $M$ is the midpoint of diagonal $\\overline{AC}$, and $E$ is on $AB$ with $\\overline{ME} \\perp \\overline{AC}$. What is the area of $\\triangle AME$?",
+    "reference_answer": "\\frac{75}{8}",
+    "interpretation_notes": [
+      "AC=10, AM=5; E lies on segment AB since AE=25/4<8.",
+      "A4 is a repaired solution, not a complete execution of the supplied midpoint-theorem plan."
+    ]
+  },
+  "approaches": [
+    {
+      "approach_id": "A1",
+      "name": "Coordinate Geometry with Explicit Computation",
+      "core_idea": "Perpendicular slopes and line intersection.",
+      "plan": [
+        "Set A=(0,0), B=(8,0), C=(8,6), M=(4,3).",
+        "AC has slope 3/4; ME has slope -4/3.",
+        "Set y=0 in y-3=(-4/3)(x-4), obtaining E=(25/4,0).",
+        "Area=(1/2)(25/4)(3)=75/8."
+      ],
+      "solution_check": "Area=75/8.",
+      "validity_check": {
+        "status": "valid",
+        "reason": "Complete and correct."
+      }
+    },
+    {
+      "approach_id": "A2",
+      "name": "Vector and Projection Method",
+      "core_idea": "Parametric vector orthogonality and cross product.",
+      "plan": [
+        "Set E=(8t,0), M=(4,3), AC=(8,6).",
+        "Impose (8t-4,-3) dot (8,6)=0, so 64t=50.",
+        "t=25/32 and AE=25/4.",
+        "Area=|AE cross AM|/2=75/8."
+      ],
+      "solution_check": "Area=75/8.",
+      "validity_check": {
+        "status": "valid",
+        "reason": "Complete and correct; same algebraic orthogonality as A1."
+      }
+    },
+    {
+      "approach_id": "A3",
+      "name": "Synthetic Geometry with Similar Triangles",
+      "core_idea": "AA similarity transfers side ratios.",
+      "plan": [
+        "By Pythagoras AC=10, so AM=5.",
+        "Triangles AME and ABC are similar by AA, with M corresponding to B.",
+        "ME/BC=AM/AB=5/8, so ME=15/4.",
+        "Area=AM*ME/2=75/8."
+      ],
+      "solution_check": "Area=75/8.",
+      "validity_check": {
+        "status": "valid",
+        "reason": "Complete and correct."
+      }
+    },
+    {
+      "approach_id": "A4",
+      "name": "Transform the Rectangle to a Right Triangle Problem",
+      "core_idea": "Repaired method: perpendicular-bisector equidistance and Pythagoras.",
+      "plan": [
+        "Since M is the midpoint and ME is perpendicular to AC, EA=EC.",
+        "Let AE=x, so EB=8-x.",
+        "In right triangle EBC, x^2=(8-x)^2+36, yielding x=25/4.",
+        "The height from M to AB is 3; area=75/8."
+      ],
+      "solution_check": "Area=75/8.",
+      "validity_check": {
+        "status": "valid",
+        "reason": "Valid after repair: the supplied hypotenuse-midpoint theorem and area-ratio plan does not specify sufficient intermediate relations. The repair uses perpendicular-bisector equidistance instead."
+      }
+    }
+  ],
+  "clustering": {
+    "groups": [
+      {
+        "cluster_id": "C1",
+        "approach_ids": [
+          "A1",
+          "A2"
+        ],
+        "mechanism": "Algebraic orthogonality and line intersection.",
+        "reason": "Slope and dot product impose the same linear constraint."
+      },
+      {
+        "cluster_id": "C2",
+        "approach_ids": [
+          "A3"
+        ],
+        "mechanism": "AA similarity and proportionality.",
+        "reason": "Transfers side ratios directly without solving a line intersection."
+      },
+      {
+        "cluster_id": "C3",
+        "approach_ids": [
+          "A4"
+        ],
+        "mechanism": "Perpendicular-bisector equidistance and Pythagoras (repaired).",
+        "reason": "Uses equality EA=EC and a right-triangle distance equation; conditional on accepting the repair."
+      }
+    ],
+    "unassigned": [],
+    "comparisons": [
+      {
+        "approach_ids": [
+          "A1",
+          "A2"
+        ],
+        "verdict": "same",
+        "reason": "Same linear orthogonality constraint in different notation."
+      },
+      {
+        "approach_ids": [
+          "A1",
+          "A3"
+        ],
+        "verdict": "different",
+        "reason": "Algebraic line intersection versus AA similarity and ratio transfer."
+      },
+      {
+        "approach_ids": [
+          "A1",
+          "A4"
+        ],
+        "verdict": "different",
+        "reason": "Repaired A4 uses midpoint-dependent equidistance and Pythagoras rather than explicit algebraic perpendicularity. Distinction is procedural and conditional on the repair; the metric identities are algebraically related."
+      },
+      {
+        "approach_ids": [
+          "A2",
+          "A3"
+        ],
+        "verdict": "different",
+        "reason": "Algebraic line intersection versus AA similarity and ratio transfer."
+      },
+      {
+        "approach_ids": [
+          "A2",
+          "A4"
+        ],
+        "verdict": "different",
+        "reason": "Repaired A4 uses midpoint-dependent equidistance and Pythagoras rather than explicit algebraic perpendicularity. Distinction is procedural and conditional on the repair; the metric identities are algebraically related."
+      },
+      {
+        "approach_ids": [
+          "A3",
+          "A4"
+        ],
+        "verdict": "different",
+        "reason": "Repaired A4 uses midpoint-dependent equidistance and Pythagoras rather than AA similarity. Distinction is procedural and conditional on the repair; the metric identities are algebraically related."
+      }
+    ]
+  },
+  "selection": {
+    "recommendation": "shortlist",
+    "distinct_approach_pair": [
+      "A1",
+      "A3"
+    ],
+    "reason": "Two directly supported procedural mechanisms, with a third candidate after repairing A4, rather than the original judge’s four. Similarity and algebraic orthogonality are related Euclidean identities, so the distinction is procedural."
+  },
+  "transformations": {
+    "Tp": [
+      {
+        "description": "Move M to one-third of the way from A to C, preserving ME perpendicular to AC and E on AB.",
+        "preserved": "Rectangle dimensions, diagonal, perpendicularity and area task.",
+        "changed": "M is no longer the midpoint; structural variant, not exact equivalence.",
+        "solution_check": "A3: AM=10/3, ME=(10/3)(6/8)=5/2, area=25/6. AE=25/6<8."
+      }
+    ],
+    "Tc": [
+      {
+        "approach_id": "A4",
+        "description": "The repaired original solution uses ME as the perpendicular bisector of AC to conclude EA=EC.",
+        "reason": "Under Tp, AM differs from CM and ME is not the perpendicular bisector. Indeed AE=25/6 while EC=sqrt((23/6)^2+36), so the original equality fails. A3 remains applicable."
+      }
+    ]
+  },
+  "expert_review": {
+    "reviewer": null,
+    "decision": "pending",
+    "comments": null
+  }
+}
